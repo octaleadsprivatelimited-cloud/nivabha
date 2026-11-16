@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AcousticSoundproofingRouteImport } from './routes/acoustic-soundproofing'
 import { Route as AudioVideoRouteImport } from './routes/audio-video'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HomeTheaterRouteImport } from './routes/home-theater'
 import { Route as InteriorDesignRouteImport } from './routes/interior-design'
 import { Route as ModularKitchensRouteImport } from './routes/modular-kitchens'
@@ -36,6 +38,16 @@ const AcousticSoundproofingRoute = AcousticSoundproofingRouteImport.update({
 const AudioVideoRoute = AudioVideoRouteImport.update({
   id: '/audio-video',
   path: '/audio-video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeTheaterRoute = HomeTheaterRouteImport.update({
@@ -64,6 +76,8 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/acoustic-soundproofing': typeof AcousticSoundproofingRoute
   '/audio-video': typeof AudioVideoRoute
+  '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/home-theater': typeof HomeTheaterRoute
   '/interior-design': typeof InteriorDesignRoute
   '/modular-kitchens': typeof ModularKitchensRoute
@@ -74,6 +88,8 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/acoustic-soundproofing': typeof AcousticSoundproofingRoute
   '/audio-video': typeof AudioVideoRoute
+  '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/home-theater': typeof HomeTheaterRoute
   '/interior-design': typeof InteriorDesignRoute
   '/modular-kitchens': typeof ModularKitchensRoute
@@ -85,6 +101,8 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/acoustic-soundproofing': typeof AcousticSoundproofingRoute
   '/audio-video': typeof AudioVideoRoute
+  '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/home-theater': typeof HomeTheaterRoute
   '/interior-design': typeof InteriorDesignRoute
   '/modular-kitchens': typeof ModularKitchensRoute
@@ -97,6 +115,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/acoustic-soundproofing'
     | '/audio-video'
+    | '/contact'
+    | '/gallery'
     | '/home-theater'
     | '/interior-design'
     | '/modular-kitchens'
@@ -107,6 +127,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/acoustic-soundproofing'
     | '/audio-video'
+    | '/contact'
+    | '/gallery'
     | '/home-theater'
     | '/interior-design'
     | '/modular-kitchens'
@@ -117,6 +139,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/acoustic-soundproofing'
     | '/audio-video'
+    | '/contact'
+    | '/gallery'
     | '/home-theater'
     | '/interior-design'
     | '/modular-kitchens'
@@ -128,6 +152,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AcousticSoundproofingRoute: typeof AcousticSoundproofingRoute
   AudioVideoRoute: typeof AudioVideoRoute
+  ContactRoute: typeof ContactRoute
+  GalleryRoute: typeof GalleryRoute
   HomeTheaterRoute: typeof HomeTheaterRoute
   InteriorDesignRoute: typeof InteriorDesignRoute
   ModularKitchensRoute: typeof ModularKitchensRoute
@@ -162,6 +188,20 @@ declare module '@tanstack/react-router' {
       path: '/audio-video'
       fullPath: '/audio-video'
       preLoaderRoute: typeof AudioVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home-theater': {
@@ -200,6 +240,8 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AcousticSoundproofingRoute: AcousticSoundproofingRoute,
   AudioVideoRoute: AudioVideoRoute,
+  ContactRoute: ContactRoute,
+  GalleryRoute: GalleryRoute,
   HomeTheaterRoute: HomeTheaterRoute,
   InteriorDesignRoute: InteriorDesignRoute,
   ModularKitchensRoute: ModularKitchensRoute,
