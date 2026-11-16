@@ -32,8 +32,8 @@ function Slider() {
       ))}
       <div key={i} className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-28 animate-rise">
         <p className="eyebrow">NIVABHA · Home Theaters & Interiors</p>
-        <h1 className="mt-4 max-w-4xl text-5xl leading-none md:text-8xl">{slides[i].title}</h1>
-        <p className="mt-5 max-w-xl text-lg text-muted-foreground">{slides[i].sub}</p>
+        <h1 className="mt-4 max-w-4xl text-5xl leading-none md:text-8xl">{slides[i]?.title}</h1>
+        <p className="mt-5 max-w-xl text-lg text-muted-foreground">{slides[i]?.sub}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/contact" className={btnGold}>Get a Free Consultation</Link>
           <Link to="/gallery" className={btnOutline}>Explore Our Projects</Link>

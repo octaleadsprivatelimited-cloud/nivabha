@@ -20,7 +20,7 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    if (data.website) return; // honeypot
+    if (data["website"]) return; // honeypot
     const r = schema.safeParse(data);
     if (!r.success) {
       setErrors(Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message])));
