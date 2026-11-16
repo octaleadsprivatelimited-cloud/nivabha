@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AcousticSoundproofingRouteImport } from './routes/acoustic-soundproofing'
+import { Route as AudioVideoRouteImport } from './routes/audio-video'
+import { Route as HomeTheaterRouteImport } from './routes/home-theater'
+import { Route as InteriorDesignRouteImport } from './routes/interior-design'
+import { Route as ModularKitchensRouteImport } from './routes/modular-kitchens'
+import { Route as WardrobesRouteImport } from './routes/wardrobes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcousticSoundproofingRoute = AcousticSoundproofingRouteImport.update({
+  id: '/acoustic-soundproofing',
+  path: '/acoustic-soundproofing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AudioVideoRoute = AudioVideoRouteImport.update({
+  id: '/audio-video',
+  path: '/audio-video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeTheaterRoute = HomeTheaterRouteImport.update({
+  id: '/home-theater',
+  path: '/home-theater',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InteriorDesignRoute = InteriorDesignRouteImport.update({
+  id: '/interior-design',
+  path: '/interior-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModularKitchensRoute = ModularKitchensRouteImport.update({
+  id: '/modular-kitchens',
+  path: '/modular-kitchens',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WardrobesRoute = WardrobesRouteImport.update({
+  id: '/wardrobes',
+  path: '/wardrobes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/acoustic-soundproofing': typeof AcousticSoundproofingRoute
+  '/audio-video': typeof AudioVideoRoute
+  '/home-theater': typeof HomeTheaterRoute
+  '/interior-design': typeof InteriorDesignRoute
+  '/modular-kitchens': typeof ModularKitchensRoute
+  '/wardrobes': typeof WardrobesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/acoustic-soundproofing': typeof AcousticSoundproofingRoute
+  '/audio-video': typeof AudioVideoRoute
+  '/home-theater': typeof HomeTheaterRoute
+  '/interior-design': typeof InteriorDesignRoute
+  '/modular-kitchens': typeof ModularKitchensRoute
+  '/wardrobes': typeof WardrobesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/acoustic-soundproofing': typeof AcousticSoundproofingRoute
+  '/audio-video': typeof AudioVideoRoute
+  '/home-theater': typeof HomeTheaterRoute
+  '/interior-design': typeof InteriorDesignRoute
+  '/modular-kitchens': typeof ModularKitchensRoute
+  '/wardrobes': typeof WardrobesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/acoustic-soundproofing'
+    | '/audio-video'
+    | '/home-theater'
+    | '/interior-design'
+    | '/modular-kitchens'
+    | '/wardrobes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/acoustic-soundproofing'
+    | '/audio-video'
+    | '/home-theater'
+    | '/interior-design'
+    | '/modular-kitchens'
+    | '/wardrobes'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/acoustic-soundproofing'
+    | '/audio-video'
+    | '/home-theater'
+    | '/interior-design'
+    | '/modular-kitchens'
+    | '/wardrobes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AcousticSoundproofingRoute: typeof AcousticSoundproofingRoute
+  AudioVideoRoute: typeof AudioVideoRoute
+  HomeTheaterRoute: typeof HomeTheaterRoute
+  InteriorDesignRoute: typeof InteriorDesignRoute
+  ModularKitchensRoute: typeof ModularKitchensRoute
+  WardrobesRoute: typeof WardrobesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acoustic-soundproofing': {
+      id: '/acoustic-soundproofing'
+      path: '/acoustic-soundproofing'
+      fullPath: '/acoustic-soundproofing'
+      preLoaderRoute: typeof AcousticSoundproofingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audio-video': {
+      id: '/audio-video'
+      path: '/audio-video'
+      fullPath: '/audio-video'
+      preLoaderRoute: typeof AudioVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home-theater': {
+      id: '/home-theater'
+      path: '/home-theater'
+      fullPath: '/home-theater'
+      preLoaderRoute: typeof HomeTheaterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interior-design': {
+      id: '/interior-design'
+      path: '/interior-design'
+      fullPath: '/interior-design'
+      preLoaderRoute: typeof InteriorDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modular-kitchens': {
+      id: '/modular-kitchens'
+      path: '/modular-kitchens'
+      fullPath: '/modular-kitchens'
+      preLoaderRoute: typeof ModularKitchensRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wardrobes': {
+      id: '/wardrobes'
+      path: '/wardrobes'
+      fullPath: '/wardrobes'
+      preLoaderRoute: typeof WardrobesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AcousticSoundproofingRoute: AcousticSoundproofingRoute,
+  AudioVideoRoute: AudioVideoRoute,
+  HomeTheaterRoute: HomeTheaterRoute,
+  InteriorDesignRoute: InteriorDesignRoute,
+  ModularKitchensRoute: ModularKitchensRoute,
+  WardrobesRoute: WardrobesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
