@@ -54,11 +54,11 @@ function About() {
         />
       </Section>
       <Section eyebrow="Process" title="How we work">
-        <ol className="grid gap-6 md:grid-cols-5">
+        <ol className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-5">
           {about.process.map((s, n) => (
-            <li key={s} className="border-t border-primary pt-4">
-              <span className="font-display text-4xl text-gold">{n + 1}</span>
-              <p className="mt-2 text-lg">{s}</p>
+            <li key={s} className="min-w-0 border-t border-primary pt-3 sm:pt-4">
+              <span className="font-display text-3xl text-gold sm:text-4xl">{n + 1}</span>
+              <p className="mt-2 text-base leading-snug [overflow-wrap:anywhere] sm:text-lg">{s}</p>
             </li>
           ))}
         </ol>

@@ -167,16 +167,16 @@ function Index() {
             <Link
               key={project.id}
               to="/gallery"
-              className={`group relative overflow-hidden border border-border ${n === 0 ? "col-span-2 lg:row-span-2" : ""}`}
+              className={`group relative min-w-0 overflow-hidden border border-border ${n === 0 ? "lg:col-span-2 lg:row-span-2" : ""}`}
             >
               <img
                 src={project.image}
                 alt={project.title}
                 loading="lazy"
-                className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${n === 0 ? "aspect-[16/9] lg:aspect-auto" : "aspect-square lg:aspect-[4/3]"}`}
+                className={`aspect-square h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${n === 0 ? "lg:aspect-auto" : "lg:aspect-[4/3]"}`}
               />
               <div className="absolute inset-0 bg-veil opacity-70" />
-              <span className="absolute bottom-3 left-3 font-display text-lg sm:bottom-5 sm:left-5 sm:text-2xl">
+              <span className="absolute bottom-2 left-2 right-2 font-display text-sm leading-tight [overflow-wrap:anywhere] sm:bottom-5 sm:left-5 sm:right-5 sm:text-2xl">
                 {project.title}
               </span>
             </Link>
@@ -184,14 +184,14 @@ function Index() {
         </div>
       </Section>
       <Section eyebrow="Our services" title={home.sectionTitles.services}>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
           {siteServices.map((route) => {
             const service = services[route.to.slice(1) as ServiceSlug];
             return (
               <Link
                 key={route.to}
                 to={route.to}
-                className="group border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary hover:shadow-gold"
+                className="group min-w-0 border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary hover:shadow-gold"
               >
                 <div className="overflow-hidden">
                   <img
@@ -201,11 +201,13 @@ function Index() {
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-5 sm:p-6">
-                  <h3 className="text-[1.4rem] group-hover:text-primary sm:text-2xl">
+                <div className="p-3 sm:p-6">
+                  <h3 className="text-base leading-tight [overflow-wrap:anywhere] group-hover:text-primary sm:text-2xl">
                     {service.title}
                   </h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{service.blurb}</p>
+                  <p className="mt-2 text-xs leading-relaxed [overflow-wrap:anywhere] text-muted-foreground sm:text-sm">
+                    {service.blurb}
+                  </p>
                 </div>
               </Link>
             );
@@ -221,30 +223,28 @@ function Index() {
         <BeforeAfter {...home.beforeAfter} />
       </Section>
       <Section eyebrow="Testimonials" title={home.sectionTitles.testimonials}>
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="grid gap-4">
-            {home.testimonials.length ? (
-              home.testimonials.map((item, index) => (
-                <blockquote
-                  key={`${item.name}-${index}`}
-                  className="border border-border p-5 text-sm leading-7 text-muted-foreground sm:p-8"
-                >
-                  <p>“{item.quote}”</p>
-                  <footer className="mt-4 text-primary">— {item.name}</footer>
-                </blockquote>
-              ))
-            ) : (
-              <div className="border border-dashed border-border p-5 text-sm text-muted-foreground sm:p-8">
-                Client testimonials will appear here. We only publish genuine feedback from our
-                customers.
-              </div>
-            )}
-          </div>
-          <ReviewCta />
+        <div className="grid grid-cols-2 gap-3 sm:gap-6">
+          {home.testimonials.length ? (
+            home.testimonials.map((item, index) => (
+              <blockquote
+                key={`${item.name}-${index}`}
+                className="min-w-0 border border-border p-3 text-xs leading-relaxed [overflow-wrap:anywhere] text-muted-foreground sm:p-8 sm:text-sm sm:leading-7"
+              >
+                <p>“{item.quote}”</p>
+                <footer className="mt-3 text-primary sm:mt-4">— {item.name}</footer>
+              </blockquote>
+            ))
+          ) : (
+            <div className="min-w-0 border border-dashed border-border p-3 text-xs leading-relaxed text-muted-foreground sm:p-8 sm:text-sm">
+              Client testimonials will appear here. We only publish genuine feedback from our
+              customers.
+            </div>
+          )}
+          <ReviewCta compactOnMobile />
         </div>
       </Section>
       <Section eyebrow="Instagram" title={`@${settings.instagram}`}>
-        <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {(instagramImages.length ? instagramImages : Object.values(images))
             .slice(0, 6)
             .map((src, n) => (

@@ -78,12 +78,21 @@ export function Section({
 
 export function FeatureGrid({ items }: { items: { t: string; d: string }[] }) {
   return (
-    <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border lg:grid-cols-3">
       {items.map((i, n) => (
-        <div key={i.t} className="group bg-background p-5 transition-colors hover:bg-card sm:p-8">
-          <span className="font-display text-3xl text-gold">{String(n + 1).padStart(2, "0")}</span>
-          <h3 className="mt-3 text-2xl transition-colors group-hover:text-primary">{i.t}</h3>
-          <p className="mt-2 text-sm text-muted-foreground">{i.d}</p>
+        <div
+          key={i.t}
+          className="group min-w-0 bg-background p-3 transition-colors hover:bg-card sm:p-8"
+        >
+          <span className="font-display text-2xl text-gold sm:text-3xl">
+            {String(n + 1).padStart(2, "0")}
+          </span>
+          <h3 className="mt-2 text-base leading-tight [overflow-wrap:anywhere] transition-colors group-hover:text-primary sm:mt-3 sm:text-2xl">
+            {i.t}
+          </h3>
+          <p className="mt-2 text-xs leading-relaxed [overflow-wrap:anywhere] text-muted-foreground sm:text-sm">
+            {i.d}
+          </p>
         </div>
       ))}
     </div>
@@ -96,7 +105,7 @@ export function ImageRow({ imgs }: { imgs: { src: string; alt: string }[] }) {
       {imgs.map((i, index) => (
         <div
           key={`${i.alt}-${index}`}
-          className={`group overflow-hidden border border-border ${index === 0 ? "col-span-2 md:col-span-1" : ""}`}
+          className="group min-w-0 overflow-hidden border border-border"
         >
           <img
             src={i.src}
@@ -104,7 +113,7 @@ export function ImageRow({ imgs }: { imgs: { src: string; alt: string }[] }) {
             loading="lazy"
             width={1600}
             height={1072}
-            className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${index === 0 ? "aspect-[4/3]" : "aspect-square md:aspect-[4/3]"}`}
+            className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105 md:aspect-[4/3]"
           />
         </div>
       ))}
@@ -151,20 +160,43 @@ export function CtaBand({
   );
 }
 
-export function ReviewCta() {
+export function ReviewCta({ compactOnMobile = false }: { compactOnMobile?: boolean } = {}) {
   const { settings } = useCmsContent();
   return (
-    <div className="flex flex-col items-center gap-4 border border-border p-6 text-center sm:p-10">
+    <div
+      className={
+        compactOnMobile
+          ? "flex min-w-0 flex-col items-center gap-2 border border-border p-3 text-center sm:gap-4 sm:p-10"
+          : "flex flex-col items-center gap-4 border border-border p-6 text-center sm:p-10"
+      }
+    >
       <div className="flex gap-1 text-primary">
         {[0, 1, 2, 3, 4].map((i) => (
           <Star key={i} size={18} fill="currentColor" />
         ))}
       </div>
-      <h3 className="text-3xl">Share Your Experience</h3>
-      <p className="max-w-md text-sm text-muted-foreground">
+      <h3 className={compactOnMobile ? "text-base leading-tight sm:text-3xl" : "text-3xl"}>
+        Share Your Experience
+      </h3>
+      <p
+        className={
+          compactOnMobile
+            ? "max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm"
+            : "max-w-md text-sm text-muted-foreground"
+        }
+      >
         Worked with us? Your feedback helps other families find the right team.
       </p>
-      <a href={settings.googleReviewUrl} target="_blank" rel="noreferrer" className={btnGold}>
+      <a
+        href={settings.googleReviewUrl}
+        target="_blank"
+        rel="noreferrer"
+        className={
+          compactOnMobile
+            ? "inline-flex min-h-11 w-full min-w-0 items-center justify-center bg-gold px-2 py-2 text-center text-[0.7rem] font-semibold uppercase leading-snug tracking-[0.04em] [overflow-wrap:anywhere] text-primary-foreground shadow-gold transition-transform hover:-translate-y-0.5 sm:w-auto sm:px-7 sm:py-3 sm:text-xs sm:tracking-[0.2em]"
+            : btnGold
+        }
+      >
         Review Us on Google
       </a>
     </div>

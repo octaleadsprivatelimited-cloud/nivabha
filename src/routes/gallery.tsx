@@ -64,24 +64,26 @@ function Gallery() {
             </button>
           ))}
         </div>
-        <div className="columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3">
+        <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:block lg:columns-3">
           {list.slice(0, count).map((i, n) => (
             <button
               type="button"
               key={i.id}
               onClick={() => setOpen(n)}
               aria-label={`View ${i.title}`}
-              className="group relative mb-3 block w-full break-inside-avoid overflow-hidden border border-border sm:mb-4"
+              className="group relative block min-w-0 w-full overflow-hidden border border-border lg:mb-4 lg:break-inside-avoid"
             >
               <img
                 src={i.image}
                 alt={`${i.title} – ${i.category} by NIVABHA`}
                 loading="lazy"
-                className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${n % 3 === 1 ? "aspect-[3/4]" : "aspect-[4/3]"}`}
+                className={`aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105 ${n % 3 === 1 ? "lg:aspect-[3/4]" : "lg:aspect-[4/3]"}`}
               />
-              <div className="absolute inset-0 flex flex-col justify-end bg-veil p-5 text-left opacity-0 transition-opacity group-hover:opacity-100">
-                <span className="eyebrow">{i.category}</span>
-                <span className="font-display text-xl sm:text-2xl">{i.title}</span>
+              <div className="absolute inset-0 flex flex-col justify-end bg-veil p-2 text-left transition-opacity sm:p-5 lg:opacity-0 lg:group-hover:opacity-100">
+                <span className="eyebrow text-[0.6rem] sm:text-xs">{i.category}</span>
+                <span className="font-display text-sm leading-tight [overflow-wrap:anywhere] sm:text-xl lg:text-2xl">
+                  {i.title}
+                </span>
               </div>
             </button>
           ))}
