@@ -16,6 +16,10 @@ export default defineConfig({
     tanstackStart({ server: { entry: "./server.ts" } }),
     nitro({
       defaultPreset: "vercel",
+      // The repo uses bun.lock, so Vercel can build with Bun. This Nitro version
+      // otherwise selects a Bun function runtime from the build process even
+      // though Firebase Admin and Firestore are packaged as Node dependencies.
+      vercel: { functions: { runtime: "nodejs24.x" } },
       // Nitro rebuilds Vite's SSR output; trace Firebase's Node packages into
       // the Vercel function instead of bundling their CommonJS code as ESM.
       traceDeps: ["firebase-admin*", "@google-cloud/firestore*", "@google-cloud/storage*"],
