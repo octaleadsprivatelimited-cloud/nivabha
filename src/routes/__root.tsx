@@ -4,17 +4,21 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
+import { getPublicContent } from "@/lib/cms-api";
+import { CmsContentProvider } from "@/lib/cms-provider";
+import { defaultContent } from "@/lib/cms-content";
+import { phoneDigits } from "@/lib/cms-display";
 
 function NotFoundComponent() {
   return (
@@ -41,10 +45,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
-
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -77,36 +77,53 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NIVABHA – Home Theater Acoustic Designers & Interiors" },
-      { name: "description", content: "Premium home theater design, acoustic solutions and luxury interiors." },
-      { name: "author", content: "NIVABHA" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" },
-    ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({
-      "@context": "https://schema.org", "@type": "LocalBusiness",
-      name: "NIVABHA – Home Theater Acoustic Designers & Interiors",
-      telephone: "+918008045434", email: "nivabha1105@gmail.com",
-      sameAs: ["https://instagram.com/nivabha_hometheaters_interiors"],
-    }) }],
-  }),
+  loader: () => getPublicContent(),
+  head: ({ loaderData }) => {
+    const settings = (loaderData ?? defaultContent).settings;
+    return {
+      // Replace these placeholders with the app's name and description when first building the app.
+      // Each content route, / included, must still set its own head(). Never add og:image or
+      // twitter:image here: every page without its own would inherit the root's preview image.
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: `${settings.siteName} – ${settings.tagline}` },
+        {
+          name: "description",
+          content: "Premium home theater design, acoustic solutions and luxury interiors.",
+        },
+        { name: "author", content: settings.siteName },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [
+        {
+          rel: "stylesheet",
+          href: appCss,
+        },
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap",
+        },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: `${settings.siteName} – ${settings.tagline}`,
+            telephone: `+${phoneDigits(settings)}`,
+            email: settings.email,
+            sameAs: [settings.instagramUrl],
+          }),
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -129,14 +146,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const content = Route.useLoaderData();
+  const isAdmin = useRouterState({
+    select: (state) => state.location.pathname.startsWith("/admin"),
+  });
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Header />
-      <main><Outlet /></main>
-      <Footer />
-      <WhatsAppFab />
+      <CmsContentProvider content={content}>
+        {!isAdmin && <Header />}
+        <main>
+          <Outlet />
+        </main>
+        {!isAdmin && <Footer />}
+        {!isAdmin && <WhatsAppFab />}
+      </CmsContentProvider>
     </QueryClientProvider>
   );
 }

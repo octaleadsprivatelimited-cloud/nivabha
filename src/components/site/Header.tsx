@@ -1,47 +1,66 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { services } from "@/lib/site";
 
-const nav = [
+const serviceLabels: Record<(typeof services)[number]["to"], string> = {
+  "/home-theater": "Theater",
+  "/acoustic-soundproofing": "Acoustics",
+  "/audio-video": "Audio/Video",
+  "/interior-design": "Interiors",
+  "/modular-kitchens": "Kitchens",
+  "/wardrobes": "Wardrobes",
+};
+
+const navItems = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/home-theater", label: "Home Theater" },
-  { to: "/acoustic-soundproofing", label: "Acoustics" },
-  { to: "/audio-video", label: "Audio & Video" },
-  { to: "/interior-design", label: "Interiors" },
-  { to: "/modular-kitchens", label: "Kitchens" },
-  { to: "/wardrobes", label: "Wardrobes" },
+  ...services.map((service) => ({
+    to: service.to,
+    label: serviceLabels[service.to],
+  })),
   { to: "/gallery", label: "Projects" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
+const navLink =
+  "inline-flex min-h-11 shrink-0 items-center border-b-2 border-transparent px-0.5 text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary";
+
+function NavigationLinks() {
+  return navItems.map((item) => (
+    <Link
+      key={item.to}
+      to={item.to}
+      className={navLink}
+      activeProps={{ className: "border-primary text-primary" }}
+      activeOptions={{ exact: true }}
+    >
+      {item.label}
+    </Link>
+  ));
+}
+
 export function Header() {
-  const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1 sm:px-5 sm:py-2 xl:py-3">
         <Logo />
-        <nav className="hidden items-center gap-5 xl:flex">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} className="text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>
-              {n.label}
-            </Link>
-          ))}
+        <nav aria-label="Site navigation" className="hidden items-center gap-3 xl:flex 2xl:gap-5">
+          <NavigationLinks />
         </nav>
-        <button className="xl:hidden text-primary" onClick={() => setOpen(!open)} aria-label="Toggle menu">
-          {open ? <X /> : <Menu />}
-        </button>
       </div>
-      {open && (
-        <nav className="flex flex-col border-t border-border bg-background px-5 py-4 xl:hidden">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 text-sm uppercase tracking-widest text-muted-foreground hover:text-primary">
-              {n.label}
-            </Link>
-          ))}
+      <div className="site-header-nav-shell border-t border-border xl:hidden">
+        <nav
+          aria-label="Site navigation"
+          aria-describedby="site-navigation-hint"
+          tabIndex={0}
+          className="site-header-nav mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto overscroll-x-contain px-4 focus-visible:outline-2 focus-visible:outline-primary sm:gap-5 sm:px-5"
+        >
+          <NavigationLinks />
         </nav>
-      )}
+        <span id="site-navigation-hint" className="sr-only">
+          Scroll horizontally for more navigation links.
+        </span>
+      </div>
     </header>
   );
 }

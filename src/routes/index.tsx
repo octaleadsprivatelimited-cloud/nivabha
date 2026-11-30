@@ -1,127 +1,284 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Instagram, MessageCircle } from "lucide-react";
-import { images, services, contact, waLink } from "@/lib/site";
+import { ChevronLeft, ChevronRight, Instagram } from "lucide-react";
+import { images, services as siteServices } from "@/lib/site";
+import { useCmsContent } from "@/lib/cms-context";
+import type { CmsSlide, ServiceSlug } from "@/lib/cms-content";
+import { contentFromMatches, whatsAppHref } from "@/lib/cms-display";
 import { seo } from "@/lib/seo";
-import { Section, FeatureGrid, CtaBand, ReviewCta, btnGold, btnOutline } from "@/components/site/ui";
+import {
+  Section,
+  FeatureGrid,
+  CtaBand,
+  ReviewCta,
+  btnGold,
+  btnOutline,
+} from "@/components/site/ui";
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 
 export const Route = createFileRoute("/")({
-  head: () => seo("NIVABHA – Experience Cinema at Home | Home Theaters & Interiors", "Premium home theater design, acoustic treatment, audio-video installation, interiors, modular kitchens and wardrobes by NIVABHA."),
+  head: ({ matches }) => {
+    const home = contentFromMatches(matches).home;
+    return seo(home.seoTitle, home.seoDescription);
+  },
   component: Index,
 });
 
-const slides = [
-  { img: images.theater, title: "Experience Cinema at Home", sub: "Premium Home Theater Design, Acoustic Solutions & Luxury Interiors" },
-  { img: images.theater2, title: "Private Cinemas, Perfectly Tuned", sub: "Dolby Atmos planning, star ceilings and bespoke seating" },
-  { img: images.av, title: "Sound You Can Feel", sub: "Projectors, screens and surround systems, expertly calibrated" },
-  { img: images.acoustic, title: "Acoustics, Crafted in Fabric", sub: "Wall and ceiling treatment that looks as good as it sounds" },
-  { img: images.interior, title: "Interiors with Quiet Luxury", sub: "Living spaces, kitchens and wardrobes designed around you" },
-];
-
-function Slider() {
+function Slider({ slides, brand }: { slides: CmsSlide[]; brand: string }) {
   const [i, setI] = useState(0);
-  useEffect(() => { const t = setInterval(() => setI((x) => (x + 1) % slides.length), 6000); return () => clearInterval(t); }, []);
+  useEffect(() => {
+    const t = setInterval(() => setI((x) => (x + 1) % slides.length), 6000);
+    return () => clearInterval(t);
+  }, [slides.length]);
   const go = (d: number) => setI((x) => (x + d + slides.length) % slides.length);
   return (
-    <section className="relative h-screen min-h-[600px] overflow-hidden">
+    <section className="relative min-h-[clamp(35rem,80svh,44rem)] overflow-hidden">
       {slides.map((s, n) => (
-        <div key={n} className={`absolute inset-0 transition-opacity duration-1000 ${n === i ? "opacity-100" : "opacity-0"}`} aria-hidden={n !== i}>
-          <img src={s.img} alt={s.title} className="h-full w-full object-cover" width={1920} height={1088} loading={n === 0 ? "eager" : "lazy"} />
+        <div
+          key={n}
+          className={`absolute inset-0 transition-opacity duration-1000 ${n === i ? "opacity-100" : "opacity-0"}`}
+          aria-hidden={n !== i}
+        >
+          <img
+            src={s.image}
+            alt={s.title}
+            className="h-full w-full object-cover"
+            width={1920}
+            height={1088}
+            loading={n === 0 ? "eager" : "lazy"}
+          />
           <div className="absolute inset-0 bg-veil" />
         </div>
       ))}
-      <div key={i} className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-28 animate-rise">
-        <p className="eyebrow">NIVABHA · Home Theaters & Interiors</p>
-        <h1 className="mt-4 max-w-4xl text-5xl leading-none md:text-8xl">{slides[i]?.title}</h1>
-        <p className="mt-5 max-w-xl text-lg text-muted-foreground">{slides[i]?.sub}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/contact" className={btnGold}>Get a Free Consultation</Link>
-          <Link to="/gallery" className={btnOutline}>Explore Our Projects</Link>
+      <div
+        key={i}
+        className="relative mx-auto flex min-h-[clamp(35rem,80svh,44rem)] max-w-7xl flex-col justify-end px-4 pt-24 pb-20 animate-rise sm:px-5 sm:pb-28"
+      >
+        <p className="eyebrow">{brand}</p>
+        <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,8vw,6rem)] leading-[1.04] break-words sm:mt-4">
+          {slides[i]?.title}
+        </h1>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:mt-5 sm:text-lg sm:leading-7">
+          {slides[i]?.subtitle}
+        </p>
+        <div className="mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
+          <Link to="/contact" className={btnGold}>
+            Get a Free Consultation
+          </Link>
+          <Link to="/gallery" className={btnOutline}>
+            Explore Our Projects
+          </Link>
         </div>
       </div>
-      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-4">
-        <button onClick={() => go(-1)} aria-label="Previous slide" className="text-primary"><ChevronLeft /></button>
-        {slides.map((_, n) => <button key={n} onClick={() => setI(n)} aria-label={`Slide ${n + 1}`} className={`h-0.5 transition-all ${n === i ? "w-10 bg-primary" : "w-5 bg-muted-foreground"}`} />)}
-        <button onClick={() => go(1)} aria-label="Next slide" className="text-primary"><ChevronRight /></button>
+      <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-1 sm:bottom-8 sm:gap-2">
+        <button
+          type="button"
+          onClick={() => go(-1)}
+          aria-label="Previous slide"
+          className="grid h-11 w-11 place-items-center text-primary"
+        >
+          <ChevronLeft />
+        </button>
+        {slides.map((_, n) => (
+          <button
+            type="button"
+            key={n}
+            onClick={() => setI(n)}
+            aria-label={`Slide ${n + 1}`}
+            aria-current={n === i ? "true" : undefined}
+            className="grid h-11 w-7 place-items-center sm:w-9"
+          >
+            <span
+              className={`block h-0.5 w-full transition-colors ${n === i ? "bg-primary" : "bg-muted-foreground"}`}
+            />
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => go(1)}
+          aria-label="Next slide"
+          className="grid h-11 w-11 place-items-center text-primary"
+        >
+          <ChevronRight />
+        </button>
       </div>
     </section>
   );
 }
 
-function BeforeAfter() {
+function BeforeAfter({ beforeImage, afterImage }: { beforeImage: string; afterImage: string }) {
   const [v, setV] = useState(50);
   return (
-    <div className="relative aspect-[16/9] overflow-hidden border border-border select-none">
-      <img src={images.theater} alt="After: finished NIVABHA home theater" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+    <div className="relative aspect-[4/3] overflow-hidden border border-border select-none sm:aspect-[16/9]">
+      <img
+        src={afterImage}
+        alt="After: finished NIVABHA home theater"
+        className="absolute inset-0 h-full w-full object-cover"
+        loading="lazy"
+      />
       <div className="absolute inset-0 overflow-hidden" style={{ width: `${v}%` }}>
-        <img src={images.theater} alt="Before: untreated room" className="h-full w-full max-w-none object-cover grayscale brightness-50" style={{ width: `${10000 / v}%` }} loading="lazy" />
+        <img
+          src={beforeImage}
+          alt="Before: untreated room"
+          className="h-full w-full max-w-none object-cover grayscale brightness-50"
+          style={{ width: `${10000 / v}%` }}
+          loading="lazy"
+        />
       </div>
       <div className="absolute inset-y-0 w-0.5 bg-primary" style={{ left: `${v}%` }} />
-      <span className="absolute left-4 top-4 eyebrow">Before</span><span className="absolute right-4 top-4 eyebrow">After</span>
-      <input type="range" min={5} max={95} value={v} onChange={(e) => setV(+e.target.value)} aria-label="Compare before and after" className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
+      <span className="absolute left-4 top-4 eyebrow">Before</span>
+      <span className="absolute right-4 top-4 eyebrow">After</span>
+      <input
+        type="range"
+        min={5}
+        max={95}
+        value={v}
+        onChange={(e) => setV(+e.target.value)}
+        aria-label="Compare before and after"
+        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+      />
     </div>
   );
 }
 
 function Index() {
+  const { home, settings, services, projects } = useCmsContent();
+  const featuredProjects = projects
+    .filter((project) => project.featured)
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .slice(0, 3);
+  const instagramImages = projects.map((project) => project.image).slice(0, 6);
   return (
     <>
-      <Slider />
-      <Section eyebrow="About NIVABHA" title="Acoustic designers who build rooms around sound">
-        <div className="grid gap-10 md:grid-cols-2">
-          <p className="text-muted-foreground">NIVABHA designs and installs premium home theaters, acoustic treatments and luxury interiors. Every project begins with how a room should sound and feel — then we shape the light, materials and seating to match.</p>
-          <div><Link to="/about" className={btnOutline}>Our Story</Link></div>
+      <Slider slides={home.slides} brand={`${settings.siteName} · ${settings.tagline}`} />
+      <Section eyebrow={`About ${settings.siteName}`} title={home.introTitle}>
+        <div className="grid gap-6 md:grid-cols-2 md:gap-10">
+          <p className="text-muted-foreground">{home.intro}</p>
+          <div>
+            <Link to="/about" className={btnOutline}>
+              Our Story
+            </Link>
+          </div>
         </div>
       </Section>
-      <Section eyebrow="Featured" title="Home theater projects" className="pt-0">
-        <div className="grid gap-4 md:grid-cols-3">
-          {[images.theater, images.theater2, images.av].map((src, n) => (
-            <Link key={n} to="/gallery" className={`group relative overflow-hidden border border-border ${n === 0 ? "md:col-span-2 md:row-span-2" : ""}`}>
-              <img src={src} alt="NIVABHA home theater project" loading="lazy" className="h-full min-h-60 w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <Section eyebrow="Featured" title={home.sectionTitles.featured} className="pt-0">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
+          {featuredProjects.map((project, n) => (
+            <Link
+              key={project.id}
+              to="/gallery"
+              className={`group relative overflow-hidden border border-border ${n === 0 ? "col-span-2 lg:row-span-2" : ""}`}
+            >
+              <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${n === 0 ? "aspect-[16/9] lg:aspect-auto" : "aspect-square lg:aspect-[4/3]"}`}
+              />
               <div className="absolute inset-0 bg-veil opacity-70" />
-              <span className="absolute bottom-5 left-5 font-display text-2xl">Private Cinema {String(n + 1).padStart(2, "0")}</span>
+              <span className="absolute bottom-3 left-3 font-display text-lg sm:bottom-5 sm:left-5 sm:text-2xl">
+                {project.title}
+              </span>
             </Link>
           ))}
         </div>
       </Section>
-      <Section eyebrow="Our services" title="One studio, every room">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <Link key={s.to} to={s.to} className="group border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary hover:shadow-gold">
-              <div className="overflow-hidden"><img src={s.img} alt={s.title} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
-              <div className="p-6"><h3 className="text-2xl group-hover:text-primary">{s.title}</h3><p className="mt-2 text-sm text-muted-foreground">{s.blurb}</p></div>
-            </Link>
-          ))}
+      <Section eyebrow="Our services" title={home.sectionTitles.services}>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {siteServices.map((route) => {
+            const service = services[route.to.slice(1) as ServiceSlug];
+            return (
+              <Link
+                key={route.to}
+                to={route.to}
+                className="group border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary hover:shadow-gold"
+              >
+                <div className="overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-5 sm:p-6">
+                  <h3 className="text-[1.4rem] group-hover:text-primary sm:text-2xl">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{service.blurb}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </Section>
-      <Section eyebrow="Why NIVABHA" title="Engineered for sound, designed for living">
-        <FeatureGrid items={[
-          { t: "Acoustic-first design", d: "Rooms planned around reflection, absorption and seating position." },
-          { t: "End-to-end delivery", d: "Design, civil work, AV, lighting and finishing under one team." },
-          { t: "Custom craftsmanship", d: "Bespoke panels, seating layouts and finishes for every space." },
-          { t: "Calibrated performance", d: "Every system tuned to the room before handover." },
-          { t: "Transparent process", d: "Clear drawings, timelines and quotations from day one." },
-          { t: "After-sales care", d: "Support after installation for lasting performance." },
-        ]} />
+      <Section eyebrow="Why NIVABHA" title={home.sectionTitles.why}>
+        <FeatureGrid
+          items={home.highlights.map((item) => ({ t: item.title, d: item.description }))}
+        />
       </Section>
-      <Section eyebrow="Transformation" title="Before & after">
-        <BeforeAfter />
+      <Section eyebrow="Transformation" title={home.sectionTitles.beforeAfter}>
+        <BeforeAfter {...home.beforeAfter} />
       </Section>
-      <Section eyebrow="Testimonials" title="What our clients say">
+      <Section eyebrow="Testimonials" title={home.sectionTitles.testimonials}>
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="border border-dashed border-border p-8 text-sm text-muted-foreground">Client testimonials will appear here. We only publish genuine feedback from our customers.</div>
+          <div className="grid gap-4">
+            {home.testimonials.length ? (
+              home.testimonials.map((item, index) => (
+                <blockquote
+                  key={`${item.name}-${index}`}
+                  className="border border-border p-5 text-sm leading-7 text-muted-foreground sm:p-8"
+                >
+                  <p>“{item.quote}”</p>
+                  <footer className="mt-4 text-primary">— {item.name}</footer>
+                </blockquote>
+              ))
+            ) : (
+              <div className="border border-dashed border-border p-5 text-sm text-muted-foreground sm:p-8">
+                Client testimonials will appear here. We only publish genuine feedback from our
+                customers.
+              </div>
+            )}
+          </div>
           <ReviewCta />
         </div>
       </Section>
-      <Section eyebrow="Instagram" title={`@${contact.instagram}`}>
-        <div className="grid grid-cols-3 gap-2 md:grid-cols-6">
-          {Object.values(images).slice(0, 6).map((src, n) => (
-            <a key={n} href={contact.instagramUrl} target="_blank" rel="noreferrer" className="group overflow-hidden"><img src={src} alt="NIVABHA on Instagram" loading="lazy" className="aspect-square w-full object-cover transition-transform group-hover:scale-110" /></a>
-          ))}
+      <Section eyebrow="Instagram" title={`@${settings.instagram}`}>
+        <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
+          {(instagramImages.length ? instagramImages : Object.values(images))
+            .slice(0, 6)
+            .map((src, n) => (
+              <a
+                key={n}
+                href={settings.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group overflow-hidden"
+              >
+                <img
+                  src={src}
+                  alt="NIVABHA on Instagram"
+                  loading="lazy"
+                  className="aspect-square w-full object-cover transition-transform group-hover:scale-110"
+                />
+              </a>
+            ))}
         </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a href={contact.instagramUrl} target="_blank" rel="noreferrer" className={btnOutline}><Instagram size={16} /> Follow us</a>
-          <a href={waLink()} target="_blank" rel="noreferrer" className={btnOutline}><MessageCircle size={16} /> WhatsApp us</a>
+        <div className="mt-6 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
+          <a href={settings.instagramUrl} target="_blank" rel="noreferrer" className={btnOutline}>
+            <Instagram size={16} /> Follow us
+          </a>
+          <a
+            href={whatsAppHref(settings)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={btnOutline}
+          >
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-[#25d366]">
+              <WhatsAppIcon className="h-3.5 w-3.5" />
+            </span>{" "}
+            WhatsApp us
+          </a>
         </div>
       </Section>
       <CtaBand />

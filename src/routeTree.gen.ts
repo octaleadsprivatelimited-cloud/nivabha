@@ -19,6 +19,12 @@ import { Route as HomeTheaterRouteImport } from './routes/home-theater'
 import { Route as InteriorDesignRouteImport } from './routes/interior-design'
 import { Route as ModularKitchensRouteImport } from './routes/modular-kitchens'
 import { Route as WardrobesRouteImport } from './routes/wardrobes'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminLoginRouteImport } from './routes/admin_.login'
+import { Route as ApiAuthCsrfRouteImport } from './routes/api.auth.csrf'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
+import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
+import { Route as ApiCmsUploadRouteImport } from './routes/api.cms.upload'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +76,36 @@ const WardrobesRoute = WardrobesRouteImport.update({
   path: '/wardrobes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin_/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthCsrfRoute = ApiAuthCsrfRouteImport.update({
+  id: '/api/auth/csrf',
+  path: '/api/auth/csrf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
+  id: '/api/auth/session',
+  path: '/api/auth/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCmsUploadRoute = ApiCmsUploadRouteImport.update({
+  id: '/api/cms/upload',
+  path: '/api/cms/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +118,12 @@ export interface FileRoutesByFullPath {
   '/interior-design': typeof InteriorDesignRoute
   '/modular-kitchens': typeof ModularKitchensRoute
   '/wardrobes': typeof WardrobesRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/': typeof AdminIndexRoute
+  '/api/auth/csrf': typeof ApiAuthCsrfRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/session': typeof ApiAuthSessionRoute
+  '/api/cms/upload': typeof ApiCmsUploadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +136,12 @@ export interface FileRoutesByTo {
   '/interior-design': typeof InteriorDesignRoute
   '/modular-kitchens': typeof ModularKitchensRoute
   '/wardrobes': typeof WardrobesRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin': typeof AdminIndexRoute
+  '/api/auth/csrf': typeof ApiAuthCsrfRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/session': typeof ApiAuthSessionRoute
+  '/api/cms/upload': typeof ApiCmsUploadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +155,12 @@ export interface FileRoutesById {
   '/interior-design': typeof InteriorDesignRoute
   '/modular-kitchens': typeof ModularKitchensRoute
   '/wardrobes': typeof WardrobesRoute
+  '/admin_/login': typeof AdminLoginRoute
+  '/admin/': typeof AdminIndexRoute
+  '/api/auth/csrf': typeof ApiAuthCsrfRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/session': typeof ApiAuthSessionRoute
+  '/api/cms/upload': typeof ApiCmsUploadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +175,12 @@ export interface FileRouteTypes {
     | '/interior-design'
     | '/modular-kitchens'
     | '/wardrobes'
+    | '/admin/login'
+    | '/admin/'
+    | '/api/auth/csrf'
+    | '/api/auth/logout'
+    | '/api/auth/session'
+    | '/api/cms/upload'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +193,12 @@ export interface FileRouteTypes {
     | '/interior-design'
     | '/modular-kitchens'
     | '/wardrobes'
+    | '/admin/login'
+    | '/admin'
+    | '/api/auth/csrf'
+    | '/api/auth/logout'
+    | '/api/auth/session'
+    | '/api/cms/upload'
   id:
     | '__root__'
     | '/'
@@ -145,6 +211,12 @@ export interface FileRouteTypes {
     | '/interior-design'
     | '/modular-kitchens'
     | '/wardrobes'
+    | '/admin_/login'
+    | '/admin/'
+    | '/api/auth/csrf'
+    | '/api/auth/logout'
+    | '/api/auth/session'
+    | '/api/cms/upload'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +230,12 @@ export interface RootRouteChildren {
   InteriorDesignRoute: typeof InteriorDesignRoute
   ModularKitchensRoute: typeof ModularKitchensRoute
   WardrobesRoute: typeof WardrobesRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  ApiAuthCsrfRoute: typeof ApiAuthCsrfRoute
+  ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
+  ApiAuthSessionRoute: typeof ApiAuthSessionRoute
+  ApiCmsUploadRoute: typeof ApiCmsUploadRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +310,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WardrobesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/login': {
+      id: '/admin_/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/csrf': {
+      id: '/api/auth/csrf'
+      path: '/api/auth/csrf'
+      fullPath: '/api/auth/csrf'
+      preLoaderRoute: typeof ApiAuthCsrfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/session': {
+      id: '/api/auth/session'
+      path: '/api/auth/session'
+      fullPath: '/api/auth/session'
+      preLoaderRoute: typeof ApiAuthSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cms/upload': {
+      id: '/api/cms/upload'
+      path: '/api/cms/upload'
+      fullPath: '/api/cms/upload'
+      preLoaderRoute: typeof ApiCmsUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +366,12 @@ const rootRouteChildren: RootRouteChildren = {
   InteriorDesignRoute: InteriorDesignRoute,
   ModularKitchensRoute: ModularKitchensRoute,
   WardrobesRoute: WardrobesRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  ApiAuthCsrfRoute: ApiAuthCsrfRoute,
+  ApiAuthLogoutRoute: ApiAuthLogoutRoute,
+  ApiAuthSessionRoute: ApiAuthSessionRoute,
+  ApiCmsUploadRoute: ApiCmsUploadRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

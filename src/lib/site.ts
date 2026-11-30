@@ -1,12 +1,12 @@
-import theater from "@/assets/theater.jpg";
-import theater2 from "@/assets/theater2.jpg";
-import acoustic from "@/assets/acoustic.jpg";
-import av from "@/assets/av.jpg";
-import interior from "@/assets/interior.jpg";
-import kitchen from "@/assets/kitchen.jpg";
-import wardrobe from "@/assets/wardrobe.jpg";
-
-export const images = { theater, theater2, acoustic, av, interior, kitchen, wardrobe };
+export const images = {
+  theater: "/images/theater.jpg",
+  theater2: "/images/theater2.jpg",
+  acoustic: "/images/acoustic.jpg",
+  av: "/images/av.jpg",
+  interior: "/images/interior.jpg",
+  kitchen: "/images/kitchen.jpg",
+  wardrobe: "/images/wardrobe.jpg",
+} as const;
 
 export const contact = {
   phone: "8008045434",
@@ -26,12 +26,42 @@ export const waLink = (msg: string = defaultWaMessage) =>
   `https://wa.me/${contact.phoneIntl}?text=${encodeURIComponent(msg)}`;
 
 export const services = [
-  { to: "/home-theater", title: "Home Theater Design", img: theater, blurb: "Bespoke private cinemas, planned and installed end to end." },
-  { to: "/acoustic-soundproofing", title: "Acoustic Fabric & Soundproofing", img: acoustic, blurb: "Fabric panels, wall and ceiling treatment for pure sound." },
-  { to: "/audio-video", title: "Audio & Video Solutions", img: av, blurb: "Projectors, screens, surround sound and calibration." },
-  { to: "/interior-design", title: "Interior Design", img: interior, blurb: "Refined residential interiors with warm, layered lighting." },
-  { to: "/modular-kitchens", title: "Modular Kitchens", img: kitchen, blurb: "L, U and island kitchens crafted for everyday luxury." },
-  { to: "/wardrobes", title: "Wardrobes", img: wardrobe, blurb: "Sliding, hinged and walk-in wardrobes made to measure." },
+  {
+    to: "/home-theater",
+    title: "Home Theater Design",
+    img: images.theater,
+    blurb: "Bespoke private cinemas, planned and installed end to end.",
+  },
+  {
+    to: "/acoustic-soundproofing",
+    title: "Acoustic Fabric & Soundproofing",
+    img: images.acoustic,
+    blurb: "Fabric panels, wall and ceiling treatment for pure sound.",
+  },
+  {
+    to: "/audio-video",
+    title: "Audio & Video Solutions",
+    img: images.av,
+    blurb: "Projectors, screens, surround sound and calibration.",
+  },
+  {
+    to: "/interior-design",
+    title: "Interior Design",
+    img: images.interior,
+    blurb: "Refined residential interiors with warm, layered lighting.",
+  },
+  {
+    to: "/modular-kitchens",
+    title: "Modular Kitchens",
+    img: images.kitchen,
+    blurb: "L, U and island kitchens crafted for everyday luxury.",
+  },
+  {
+    to: "/wardrobes",
+    title: "Wardrobes",
+    img: images.wardrobe,
+    blurb: "Sliding, hinged and walk-in wardrobes made to measure.",
+  },
 ] as const;
 
 export const serviceNames = services.map((s) => s.title);

@@ -1,10 +1,18 @@
-import { MessageCircle } from "lucide-react";
-import { waLink } from "@/lib/site";
+import { useCmsContent } from "@/lib/cms-context";
+import { whatsAppHref } from "@/lib/cms-display";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+
 export function WhatsAppFab() {
+  const { settings } = useCmsContent();
   return (
-    <a href={waLink()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-background shadow-lg transition-transform hover:scale-110">
-      <MessageCircle size={28} />
+    <a
+      href={whatsAppHref(settings)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Chat with ${settings.siteName} on WhatsApp`}
+      className="whatsapp-fab fixed z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25d366] shadow-[0_8px_28px_rgba(0,0,0,.38)] ring-2 ring-white/20 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25d366] active:scale-95"
+    >
+      <WhatsAppIcon className="h-8 w-8" />
     </a>
   );
 }
