@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { services } from "@/lib/site";
 
@@ -22,16 +24,27 @@ const navItems = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-const navLink =
+const desktopNavLink =
   "inline-flex min-h-11 shrink-0 items-center border-b-2 border-transparent px-0.5 text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary";
+const mobileNavLink =
+  "flex min-h-11 items-center rounded-md px-4 text-sm font-medium uppercase tracking-[0.08em] text-foreground transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary";
 
-function NavigationLinks() {
+function NavigationLinks({
+  mobile = false,
+  onNavigate,
+}: {
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
   return navItems.map((item) => (
     <Link
       key={item.to}
       to={item.to}
-      className={navLink}
-      activeProps={{ className: "border-primary text-primary" }}
+      onClick={onNavigate}
+      className={mobile ? mobileNavLink : desktopNavLink}
+      activeProps={{
+        className: mobile ? "bg-primary/10 text-primary" : "border-primary text-primary",
+      }}
       activeOptions={{ exact: true }}
     >
       {item.label}
@@ -40,27 +53,84 @@ function NavigationLinks() {
 }
 
 export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileNavRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    mobileNavRef.current?.querySelector("a")?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+
+    function handleViewportChange(event: MediaQueryListEvent) {
+      if (event.matches) setMenuOpen(false);
+    }
+
+    const desktopViewport = window.matchMedia("(min-width: 1280px)");
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    desktopViewport.addEventListener("change", handleViewportChange);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      desktopViewport.removeEventListener("change", handleViewportChange);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1 sm:px-5 sm:py-2 xl:py-3">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl"
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-5 xl:py-3">
         <Logo />
         <nav aria-label="Site navigation" className="hidden items-center gap-3 xl:flex 2xl:gap-5">
           <NavigationLinks />
         </nav>
-      </div>
-      <div className="site-header-nav-shell border-t border-border xl:hidden">
-        <nav
-          aria-label="Site navigation"
-          aria-describedby="site-navigation-hint"
-          tabIndex={0}
-          className="site-header-nav mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto overscroll-x-contain px-4 focus-visible:outline-2 focus-visible:outline-primary sm:gap-5 sm:px-5"
+        <button
+          ref={menuButtonRef}
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-site-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary xl:hidden"
         >
-          <NavigationLinks />
-        </nav>
-        <span id="site-navigation-hint" className="sr-only">
-          Scroll horizontally for more navigation links.
-        </span>
+          {menuOpen ? (
+            <X aria-hidden="true" className="h-5 w-5" />
+          ) : (
+            <Menu aria-hidden="true" className="h-5 w-5" />
+          )}
+        </button>
       </div>
+      <nav
+        ref={mobileNavRef}
+        id="mobile-site-navigation"
+        aria-label="Mobile site navigation"
+        className={`${menuOpen ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-background px-3 py-3 shadow-xl sm:px-4 xl:hidden`}
+      >
+        <NavigationLinks mobile onNavigate={() => setMenuOpen(false)} />
+      </nav>
     </header>
   );
 }
