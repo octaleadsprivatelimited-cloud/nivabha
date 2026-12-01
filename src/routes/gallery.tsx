@@ -15,7 +15,7 @@ export const Route = createFileRoute("/gallery")({
   component: Gallery,
 });
 
-const PAGE = 8;
+const PAGE = 18;
 
 function Gallery() {
   const { gallery, projects } = useCmsContent();
@@ -75,7 +75,11 @@ function Gallery() {
             >
               <img
                 src={i.image}
-                alt={`${i.title} – ${i.category} by NIVABHA`}
+                alt={
+                  i.id.startsWith("concept-")
+                    ? `${i.title} – home theater design concept`
+                    : `${i.title} – ${i.category} by NIVABHA`
+                }
                 loading="lazy"
                 className={`aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105 ${n % 3 === 1 ? "lg:aspect-[3/4]" : "lg:aspect-[4/3]"}`}
               />
