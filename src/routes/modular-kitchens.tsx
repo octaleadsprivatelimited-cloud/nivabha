@@ -7,7 +7,12 @@ import { ServicePage } from "@/components/site/ServicePage";
 export const Route = createFileRoute("/modular-kitchens")({
   head: ({ matches }) => {
     const service = contentFromMatches(matches).services["modular-kitchens"];
-    return seo(service.seoTitle, service.seoDescription);
+    return seo(
+      service.seoTitle,
+      service.seoDescription,
+      "/modular-kitchens",
+      "/images/kitchen.jpg",
+    );
   },
   component: Kitchens,
 });

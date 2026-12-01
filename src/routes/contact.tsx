@@ -10,7 +10,7 @@ import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 export const Route = createFileRoute("/contact")({
   head: ({ matches }) => {
     const contact = contentFromMatches(matches).contact;
-    return seo(contact.seoTitle, contact.seoDescription);
+    return seo(contact.seoTitle, contact.seoDescription, "/contact", "/images/interior.jpg");
   },
   component: Contact,
 });

@@ -7,7 +7,7 @@ import { ServicePage } from "@/components/site/ServicePage";
 export const Route = createFileRoute("/audio-video")({
   head: ({ matches }) => {
     const service = contentFromMatches(matches).services["audio-video"];
-    return seo(service.seoTitle, service.seoDescription);
+    return seo(service.seoTitle, service.seoDescription, "/audio-video", "/images/av.jpg");
   },
   component: AudioVideo,
 });

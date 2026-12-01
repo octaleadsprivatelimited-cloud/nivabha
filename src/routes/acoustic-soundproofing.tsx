@@ -7,7 +7,12 @@ import { ServicePage } from "@/components/site/ServicePage";
 export const Route = createFileRoute("/acoustic-soundproofing")({
   head: ({ matches }) => {
     const service = contentFromMatches(matches).services["acoustic-soundproofing"];
-    return seo(service.seoTitle, service.seoDescription);
+    return seo(
+      service.seoTitle,
+      service.seoDescription,
+      "/acoustic-soundproofing",
+      "/images/acoustic.jpg",
+    );
   },
   component: Acoustic,
 });

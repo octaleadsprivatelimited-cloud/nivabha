@@ -94,8 +94,17 @@ async function hashToken(token: string) {
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-function cookie(name: string, value: string, maxAgeSeconds: number, httpOnly: boolean) {
-  const secure = configuredSiteUrl()?.protocol === "https:";
+function cookie(
+  name: string,
+  value: string,
+  maxAgeSeconds: number,
+  httpOnly: boolean,
+  request?: Request,
+) {
+  const secure =
+    request?.url.startsWith("https://") ||
+    process.env["VERCEL"] === "1" ||
+    configuredSiteUrl()?.protocol === "https:";
   return [
     `${name}=${value}`,
     "Path=/",
@@ -106,9 +115,9 @@ function cookie(name: string, value: string, maxAgeSeconds: number, httpOnly: bo
   ].join("; ");
 }
 
-export function issueCsrfToken() {
+export function issueCsrfToken(request?: Request) {
   const token = randomToken();
-  return { token, setCookie: cookie(CSRF_COOKIE, token, CSRF_SECONDS, true) };
+  return { token, setCookie: cookie(CSRF_COOKIE, token, CSRF_SECONDS, true, request) };
 }
 
 function constantTimeEqual(a: string, b: string) {
@@ -177,7 +186,7 @@ export async function createAdminSession(request: Request, idToken: string) {
     .collection("admin_sessions")
     .doc(await hashToken(sessionToken))
     .set(record);
-  return cookie(SESSION_COOKIE, sessionToken, SESSION_MS / 1000, true);
+  return cookie(SESSION_COOKIE, sessionToken, SESSION_MS / 1000, true, request);
 }
 
 export async function getAdminSession(request: Request): Promise<AdminIdentity | null> {
@@ -237,5 +246,5 @@ export async function revokeAdminSession(request: Request) {
       .doc(await hashToken(token))
       .delete();
   }
-  return cookie(SESSION_COOKIE, "", 0, true);
+  return cookie(SESSION_COOKIE, "", 0, true, request);
 }

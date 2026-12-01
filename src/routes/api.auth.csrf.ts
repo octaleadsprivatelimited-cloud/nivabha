@@ -4,8 +4,8 @@ import { issueCsrfToken } from "@/lib/admin-auth.server";
 export const Route = createFileRoute("/api/auth/csrf")({
   server: {
     handlers: {
-      GET: () => {
-        const { token, setCookie } = issueCsrfToken();
+      GET: ({ request }) => {
+        const { token, setCookie } = issueCsrfToken(request);
         return Response.json(
           { token },
           {

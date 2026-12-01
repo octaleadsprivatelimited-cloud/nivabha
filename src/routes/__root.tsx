@@ -19,6 +19,7 @@ import { getPublicContent } from "@/lib/cms-api";
 import { CmsContentProvider } from "@/lib/cms-provider";
 import { defaultContent } from "@/lib/cms-content";
 import { phoneDigits } from "@/lib/cms-display";
+import { siteUrl } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -81,9 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: ({ loaderData }) => {
     const settings = (loaderData ?? defaultContent).settings;
     return {
-      // Replace these placeholders with the app's name and description when first building the app.
-      // Each content route, / included, must still set its own head(). Never add og:image or
-      // twitter:image here: every page without its own would inherit the root's preview image.
+      // Public routes provide their own title, description, canonical, and preview image.
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -116,6 +115,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             name: `${settings.siteName} – ${settings.tagline}`,
+            url: siteUrl,
+            "@id": `${siteUrl}/#business`,
+            image: `${siteUrl}/images/theater.jpg`,
             telephone: `+${phoneDigits(settings)}`,
             email: settings.email,
             sameAs: [settings.instagramUrl],

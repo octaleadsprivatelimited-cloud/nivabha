@@ -7,7 +7,7 @@ import { contentFromMatches } from "@/lib/cms-display";
 export const Route = createFileRoute("/about")({
   head: ({ matches }) => {
     const about = contentFromMatches(matches).about;
-    return seo(about.seoTitle, about.seoDescription);
+    return seo(about.seoTitle, about.seoDescription, "/about", "/images/interior.jpg");
   },
   component: About,
 });

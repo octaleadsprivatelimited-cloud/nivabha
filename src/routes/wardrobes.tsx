@@ -7,7 +7,7 @@ import { ServicePage } from "@/components/site/ServicePage";
 export const Route = createFileRoute("/wardrobes")({
   head: ({ matches }) => {
     const service = contentFromMatches(matches).services["wardrobes"];
-    return seo(service.seoTitle, service.seoDescription);
+    return seo(service.seoTitle, service.seoDescription, "/wardrobes", "/images/wardrobe.jpg");
   },
   component: Wardrobes,
 });

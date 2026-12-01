@@ -10,7 +10,7 @@ import { contentFromMatches } from "@/lib/cms-display";
 export const Route = createFileRoute("/gallery")({
   head: ({ matches }) => {
     const gallery = contentFromMatches(matches).gallery;
-    return seo(gallery.seoTitle, gallery.seoDescription);
+    return seo(gallery.seoTitle, gallery.seoDescription, "/gallery", "/images/theater2.jpg");
   },
   component: Gallery,
 });

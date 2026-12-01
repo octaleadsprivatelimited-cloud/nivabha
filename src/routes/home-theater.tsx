@@ -7,7 +7,7 @@ import { ServicePage } from "@/components/site/ServicePage";
 export const Route = createFileRoute("/home-theater")({
   head: ({ matches }) => {
     const service = contentFromMatches(matches).services["home-theater"];
-    return seo(service.seoTitle, service.seoDescription);
+    return seo(service.seoTitle, service.seoDescription, "/home-theater");
   },
   component: HomeTheater,
 });

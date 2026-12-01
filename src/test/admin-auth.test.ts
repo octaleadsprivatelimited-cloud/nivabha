@@ -37,6 +37,7 @@ describe("admin authentication boundary", () => {
   afterEach(() => {
     delete process.env["SITE_URL"];
     delete process.env["ADMIN_EMAILS"];
+    delete process.env["VERCEL"];
   });
 
   it("rejects a cross-origin mutation even with a session cookie", () => {
@@ -54,6 +55,14 @@ describe("admin authentication boundary", () => {
     expect(() =>
       assertCsrfToken(request({ Cookie: setCookie.split(";")[0]!, "X-CSRF-Token": token })),
     ).not.toThrow();
+  });
+
+  it("sets Secure on production cookies before admin setup is complete", () => {
+    delete process.env["SITE_URL"];
+    process.env["VERCEL"] = "1";
+    expect(issueCsrfToken().setCookie).toContain("Secure");
+    delete process.env["VERCEL"];
+    expect(issueCsrfToken(request()).setCookie).toContain("Secure");
   });
 
   it("denies access when the admin email allowlist is absent", async () => {
