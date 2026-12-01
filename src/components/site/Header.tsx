@@ -1,6 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
+import {
+  AnimatePresence,
+  LazyMotion,
+  domAnimation,
+  useIsPresent,
+  useReducedMotion,
+} from "motion/react";
+import * as m from "motion/react-m";
 import { Logo } from "./Logo";
 import { services } from "@/lib/site";
 
@@ -52,8 +60,38 @@ function NavigationLinks({
   ));
 }
 
+function MobileNavigation({
+  navRef,
+  reduceMotion,
+  onNavigate,
+}: {
+  navRef: RefObject<HTMLElement | null>;
+  reduceMotion: boolean;
+  onNavigate: () => void;
+}) {
+  const isPresent = useIsPresent();
+
+  return (
+    <m.nav
+      ref={navRef}
+      id="mobile-site-navigation"
+      aria-label="Mobile site navigation"
+      aria-hidden={!isPresent}
+      inert={!isPresent}
+      initial={{ opacity: 0, y: reduceMotion ? 0 : -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
+      transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+      className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] origin-top overflow-y-auto border-b border-border bg-background px-3 py-3 shadow-xl sm:px-4 xl:hidden"
+    >
+      <NavigationLinks mobile onNavigate={onNavigate} />
+    </m.nav>
+  );
+}
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -123,14 +161,18 @@ export function Header() {
           )}
         </button>
       </div>
-      <nav
-        ref={mobileNavRef}
-        id="mobile-site-navigation"
-        aria-label="Mobile site navigation"
-        className={`${menuOpen ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-background px-3 py-3 shadow-xl sm:px-4 xl:hidden`}
-      >
-        <NavigationLinks mobile onNavigate={() => setMenuOpen(false)} />
-      </nav>
+      <LazyMotion features={domAnimation} strict>
+        <AnimatePresence initial={false}>
+          {menuOpen && (
+            <MobileNavigation
+              key="mobile-navigation"
+              navRef={mobileNavRef}
+              reduceMotion={Boolean(reduceMotion)}
+              onNavigate={() => setMenuOpen(false)}
+            />
+          )}
+        </AnimatePresence>
+      </LazyMotion>
     </header>
   );
 }

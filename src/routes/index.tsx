@@ -32,27 +32,61 @@ function Slider({ slides, brand }: { slides: CmsSlide[]; brand: string }) {
   }, [slides.length]);
   const go = (d: number) => setI((x) => (x + d + slides.length) % slides.length);
   return (
-    <section className="relative min-h-[clamp(35rem,80svh,44rem)] overflow-hidden">
-      {slides.map((s, n) => (
-        <div
-          key={n}
-          className={`absolute inset-0 transition-opacity duration-1000 ${n === i ? "opacity-100" : "opacity-0"}`}
-          aria-hidden={n !== i}
+    <section className="relative overflow-hidden bg-background sm:min-h-[clamp(35rem,80svh,44rem)]">
+      <div className="relative aspect-[3/2] w-full bg-[#15120f] sm:absolute sm:inset-0 sm:aspect-auto">
+        {slides.map((s, n) => (
+          <div
+            key={n}
+            className={`absolute inset-0 transition-opacity duration-1000 ${n === i ? "opacity-100" : "opacity-0"}`}
+            aria-hidden={n !== i}
+          >
+            <img
+              src={s.image}
+              alt={s.title}
+              className="h-full w-full object-contain sm:object-cover"
+              width={1920}
+              height={1088}
+              loading={n === 0 ? "eager" : "lazy"}
+            />
+            <div className="absolute inset-0 hidden bg-veil sm:block" />
+          </div>
+        ))}
+      </div>
+      <div className="relative z-10 mx-auto flex w-fit max-w-full items-center gap-1 overflow-x-auto px-4 pt-2 sm:absolute sm:bottom-8 sm:left-1/2 sm:-translate-x-1/2 sm:gap-2 sm:overflow-visible sm:px-0 sm:pt-0">
+        <button
+          type="button"
+          onClick={() => go(-1)}
+          aria-label="Previous slide"
+          className="grid h-11 w-11 shrink-0 place-items-center text-primary"
         >
-          <img
-            src={s.image}
-            alt={s.title}
-            className="h-full w-full object-cover"
-            width={1920}
-            height={1088}
-            loading={n === 0 ? "eager" : "lazy"}
-          />
-          <div className="absolute inset-0 bg-veil" />
-        </div>
-      ))}
+          <ChevronLeft />
+        </button>
+        {slides.map((_, n) => (
+          <button
+            type="button"
+            key={n}
+            onClick={() => setI(n)}
+            aria-label={`Slide ${n + 1}`}
+            aria-current={n === i ? "true" : undefined}
+            className="grid h-11 w-7 shrink-0 place-items-center sm:w-9"
+          >
+            <span
+              className={`block h-0.5 w-full transition-colors ${n === i ? "bg-primary" : "bg-muted-foreground"}`}
+            />
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => go(1)}
+          aria-label="Next slide"
+          className="grid h-11 w-11 shrink-0 place-items-center text-primary"
+        >
+          <ChevronRight />
+        </button>
+      </div>
       <div
         key={i}
-        className="relative mx-auto flex min-h-[clamp(35rem,80svh,44rem)] max-w-7xl flex-col justify-end px-4 pt-24 pb-20 animate-rise sm:px-5 sm:pb-28"
+        className="relative mx-auto flex max-w-7xl flex-col justify-end px-4 pt-7 pb-3 animate-rise sm:min-h-[clamp(35rem,80svh,44rem)] sm:px-5 sm:pt-24 sm:pb-28"
       >
         <p className="eyebrow">{brand}</p>
         <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,8vw,6rem)] leading-[1.04] break-words sm:mt-4">
@@ -69,38 +103,6 @@ function Slider({ slides, brand }: { slides: CmsSlide[]; brand: string }) {
             Explore Our Projects
           </Link>
         </div>
-      </div>
-      <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-1 sm:bottom-8 sm:gap-2">
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          aria-label="Previous slide"
-          className="grid h-11 w-11 place-items-center text-primary"
-        >
-          <ChevronLeft />
-        </button>
-        {slides.map((_, n) => (
-          <button
-            type="button"
-            key={n}
-            onClick={() => setI(n)}
-            aria-label={`Slide ${n + 1}`}
-            aria-current={n === i ? "true" : undefined}
-            className="grid h-11 w-7 place-items-center sm:w-9"
-          >
-            <span
-              className={`block h-0.5 w-full transition-colors ${n === i ? "bg-primary" : "bg-muted-foreground"}`}
-            />
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={() => go(1)}
-          aria-label="Next slide"
-          className="grid h-11 w-11 place-items-center text-primary"
-        >
-          <ChevronRight />
-        </button>
       </div>
     </section>
   );
