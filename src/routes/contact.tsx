@@ -25,6 +25,12 @@ function Contact() {
       href: telephoneHref(settings),
     },
     {
+      icon: <Phone className="shrink-0 text-primary" size={22} />,
+      label: "Call (Alt)",
+      value: "+91-8688256311",
+      href: "tel:+918688256311",
+    },
+    {
       icon: (
         <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#25d366]">
           <WhatsAppIcon className="h-4 w-4" />
