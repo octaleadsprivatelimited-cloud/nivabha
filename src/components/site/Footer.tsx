@@ -9,7 +9,7 @@ import type { CmsContent, ServiceSlug } from "@/lib/cms-content";
 import { telephoneHref, whatsAppHref } from "@/lib/cms-display";
 
 const footerLink =
-  "inline-flex min-h-11 min-w-0 items-center text-sm leading-5 text-muted-foreground [overflow-wrap:anywhere] transition-colors hover:text-primary focus-visible:text-primary";
+  "inline-flex min-w-0 items-center py-1 text-sm leading-5 text-muted-foreground [overflow-wrap:anywhere] transition-colors hover:text-primary focus-visible:text-primary";
 
 function ExploreLinks() {
   return (
@@ -33,6 +33,11 @@ function ExploreLinks() {
         <Link to="/contact" className={footerLink}>
           Contact
         </Link>
+      </li>
+      <li>
+        <a href="/sitemap.xml" className={footerLink}>
+          Sitemap
+        </a>
       </li>
     </ul>
   );
@@ -73,19 +78,58 @@ export function Footer() {
 
   return (
     <footer className="site-footer border-t" aria-label="Site footer">
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-5 sm:pt-14 lg:pt-16">
-        <div className="grid gap-8 pb-8 sm:pb-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:pb-12">
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-5 sm:pt-10">
+        <div className="grid gap-6 pb-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 lg:pb-8">
           <div className="max-w-md">
             <Logo />
-            <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground sm:mt-6 sm:leading-7">
+            <p className="mt-3 text-xs font-medium uppercase tracking-[0.18em] text-primary">
+              Let&apos;s talk about your space
+            </p>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
               {settings.footerDescription}
             </p>
-            <Link
-              to="/contact"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 border-b border-primary pb-1 text-sm font-semibold text-primary transition-colors hover:text-foreground sm:mt-6"
-            >
-              Start a project <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 border-b border-primary pb-1 text-sm font-semibold text-primary transition-colors hover:text-foreground"
+              >
+                Start a project <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+              <div className="flex items-center gap-2 pl-2">
+                <a
+                  href={settings.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Instagram size={15} />
+                </a>
+                <a
+                  href={whatsAppHref(settings)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <WhatsAppIcon className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={telephoneHref(settings)}
+                  aria-label="Call us"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Phone size={15} />
+                </a>
+                <a
+                  href={`mailto:${settings.email}`}
+                  aria-label="Email us"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Mail size={15} />
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="border-t site-footer-rule lg:hidden">
@@ -115,66 +159,11 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="grid gap-5 border-y site-footer-rule py-6 sm:gap-8 sm:py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              Let&apos;s talk about your space
+        <div className="flex flex-col gap-2 border-t site-footer-rule py-4 text-xs text-muted-foreground lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p>
+              © {new Date().getFullYear()} {settings.siteName}. All rights reserved.
             </p>
-            <div className="mt-2 flex flex-col gap-1 sm:mt-3 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-2">
-              <a
-                href={telephoneHref(settings)}
-                className="inline-flex min-h-11 items-center gap-3 text-sm text-foreground transition-colors hover:text-primary"
-              >
-                <Phone size={17} className="shrink-0" aria-hidden="true" />
-                {settings.phone}
-              </a>
-              <a
-                href={`mailto:${settings.email}`}
-                className="inline-flex min-h-11 items-center gap-3 text-sm text-foreground [overflow-wrap:anywhere] transition-colors hover:text-primary"
-              >
-                <Mail size={17} className="shrink-0" aria-hidden="true" />
-                {settings.email}
-              </a>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <a
-              href={whatsAppHref(settings)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              className="site-footer-pill inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors hover:border-[#25d366] hover:text-[#25d366]"
-            >
-              <span className="grid h-5 w-5 place-items-center rounded-full bg-[#25d366]">
-                <WhatsAppIcon className="h-3.5 w-3.5" />
-              </span>{" "}
-              WhatsApp
-            </a>
-            <a
-              href={settings.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-footer-pill inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors hover:border-primary hover:text-primary"
-            >
-              <Instagram size={17} aria-hidden="true" /> Instagram
-            </a>
-            <a
-              href={settings.googleReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-footer-pill inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors hover:border-primary hover:text-primary"
-            >
-              <Star size={17} aria-hidden="true" /> Review us
-            </a>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2 py-5 text-xs text-muted-foreground lg:flex-row lg:items-center lg:justify-between">
-          <p>
-            © {new Date().getFullYear()} {settings.siteName}. All rights reserved.
-          </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <p className="[overflow-wrap:anywhere]">{settings.tagline}</p>
             <a
               href="https://www.octaleads.com/"
               target="_blank"
@@ -184,6 +173,7 @@ export function Footer() {
               Developed by OctaLeads
             </a>
           </div>
+          <p className="[overflow-wrap:anywhere]">{settings.tagline}</p>
         </div>
       </div>
     </footer>

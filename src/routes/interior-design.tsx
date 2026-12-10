@@ -38,6 +38,8 @@ function Interior() {
         { t: "Wall panels", d: "Wood, fabric and textured panels." },
       ]}
       gallery={[
+        { src: "/images/tv-units/tv-unit-1.jpg", alt: "TV Unit project by NIVABHA" },
+        { src: "/images/tv-units/tv-unit-2.jpg", alt: "TV Unit project by NIVABHA" },
         { src: images.interior, alt: "Interior Design project by NIVABHA" },
         { src: images.theater2, alt: "Interior Design project by NIVABHA" },
         { src: images.wardrobe, alt: "Interior Design project by NIVABHA" },

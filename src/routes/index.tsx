@@ -32,8 +32,8 @@ function Slider({ slides, brand }: { slides: CmsSlide[]; brand: string }) {
   }, [slides.length]);
   const go = (d: number) => setI((x) => (x + d + slides.length) % slides.length);
   return (
-    <section className="relative overflow-hidden bg-background sm:min-h-[clamp(35rem,80svh,44rem)]">
-      <div className="relative aspect-[3/2] w-full bg-[#15120f] sm:absolute sm:inset-0 sm:aspect-auto">
+    <section className="relative flex min-h-[32rem] flex-col justify-between overflow-hidden border-b border-border bg-background sm:min-h-[82svh]">
+      <div className="absolute inset-0">
         {slides.map((s, n) => (
           <div
             key={n}
@@ -43,65 +43,79 @@ function Slider({ slides, brand }: { slides: CmsSlide[]; brand: string }) {
             <img
               src={s.image}
               alt={s.title}
-              className="h-full w-full object-contain sm:object-cover"
+              className="h-full w-full object-cover"
               width={1920}
               height={1088}
               loading={n === 0 ? "eager" : "lazy"}
             />
-            <div className="absolute inset-0 hidden bg-veil sm:block" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/30" />
           </div>
         ))}
       </div>
-      <div className="relative z-10 mx-auto flex w-fit max-w-full items-center gap-1 overflow-x-auto px-4 pt-2 sm:absolute sm:bottom-8 sm:left-1/2 sm:-translate-x-1/2 sm:gap-2 sm:overflow-visible sm:px-0 sm:pt-0">
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          aria-label="Previous slide"
-          className="grid h-11 w-11 shrink-0 place-items-center text-primary"
-        >
-          <ChevronLeft />
-        </button>
-        {slides.map((_, n) => (
-          <button
-            type="button"
-            key={n}
-            onClick={() => setI(n)}
-            aria-label={`Slide ${n + 1}`}
-            aria-current={n === i ? "true" : undefined}
-            className="grid h-11 w-7 shrink-0 place-items-center sm:w-9"
-          >
-            <span
-              className={`block h-0.5 w-full transition-colors ${n === i ? "bg-primary" : "bg-muted-foreground"}`}
-            />
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={() => go(1)}
-          aria-label="Next slide"
-          className="grid h-11 w-11 shrink-0 place-items-center text-primary"
-        >
-          <ChevronRight />
-        </button>
-      </div>
+
       <div
         key={i}
-        className="relative mx-auto flex max-w-7xl flex-col justify-end px-4 pt-7 pb-3 animate-rise sm:min-h-[clamp(35rem,80svh,44rem)] sm:px-5 sm:pt-24 sm:pb-28"
+        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-20 pb-8 animate-rise sm:px-6 sm:pt-24"
       >
-        <p className="eyebrow">{brand}</p>
-        <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,8vw,6rem)] leading-[1.04] break-words sm:mt-4">
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary">{brand}</p>
+        <h1 className="mt-3 max-w-4xl font-display text-[clamp(1.75rem,4.5vw,3.5rem)] font-bold uppercase leading-[1.08] text-white break-words sm:mt-4">
           {slides[i]?.title}
         </h1>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:mt-5 sm:text-lg sm:leading-7">
+        <p className="mt-3 max-w-xl text-sm leading-6 text-white/80 sm:mt-5 sm:text-lg sm:leading-7">
           {slides[i]?.subtitle}
         </p>
-        <div className="mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
-          <Link to="/contact" className={btnGold}>
+        <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+          <Link to="/contact" className={`${btnGold} rounded-full`}>
             Get a Free Consultation
           </Link>
-          <Link to="/gallery" className={btnOutline}>
+          <Link
+            to="/gallery"
+            className={`${btnOutline} rounded-full border-white/30 text-white hover:border-primary`}
+          >
             Explore Our Projects
           </Link>
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 border-t border-white/10 bg-black/40 px-4 py-3 backdrop-blur-md sm:px-6">
+        <div className="flex items-center gap-2 overflow-x-auto">
+          {slides.map((s, n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => setI(n)}
+              aria-label={`Slide ${n + 1}`}
+              aria-current={n === i ? "true" : undefined}
+              className={`group relative h-10 w-16 shrink-0 overflow-hidden rounded-lg border transition-all sm:h-12 sm:w-20 ${
+                n === i
+                  ? "border-primary ring-2 ring-primary/40"
+                  : "border-white/20 opacity-60 hover:opacity-100"
+              }`}
+            >
+              <img src={s.image} alt={s.title} className="h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous slide"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white transition-colors hover:border-primary hover:text-primary"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <span className="text-xs font-medium text-white/80">
+            {i + 1}/{slides.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next slide"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white transition-colors hover:border-primary hover:text-primary"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </section>
@@ -145,108 +159,306 @@ function BeforeAfter({ beforeImage, afterImage }: { beforeImage: string; afterIm
 
 function Index() {
   const { home, settings, services, projects } = useCmsContent();
-  const featuredProjects = projects
-    .filter((project) => project.featured)
-    .sort((a, b) => a.sortOrder - b.sortOrder)
-    .slice(0, 3);
+  const featuredProjects = [
+    ...projects.filter((project) => project.featured).sort((a, b) => a.sortOrder - b.sortOrder),
+    ...projects.filter((project) => !project.featured).sort((a, b) => a.sortOrder - b.sortOrder),
+  ].slice(0, 6);
+  const [featuredIdx, setFeaturedIdx] = useState(0);
+  const [featuredPaused, setFeaturedPaused] = useState(false);
+  useEffect(() => {
+    if (featuredPaused || featuredProjects.length <= 1) return;
+    const id = setInterval(() => {
+      setFeaturedIdx((i) => (i + 1) % featuredProjects.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [featuredPaused, featuredProjects.length]);
+  const prevFeatured = () => {
+    setFeaturedPaused(true);
+    setFeaturedIdx((i) => (i - 1 + featuredProjects.length) % featuredProjects.length);
+  };
+  const nextFeatured = () => {
+    setFeaturedPaused(true);
+    setFeaturedIdx((i) => (i + 1) % featuredProjects.length);
+  };
   const instagramImages = projects.map((project) => project.image).slice(0, 6);
   return (
     <>
       <Slider slides={home.slides} brand={`${settings.siteName} · ${settings.tagline}`} />
-      <Section eyebrow={`About ${settings.siteName}`} title={home.introTitle}>
-        <div className="grid gap-6 md:grid-cols-2 md:gap-10">
-          <p className="text-muted-foreground">{home.intro}</p>
-          <div>
-            <Link to="/about" className={btnOutline}>
-              Our Story
-            </Link>
-          </div>
-        </div>
-      </Section>
-      <Section eyebrow="Featured" title={home.sectionTitles.featured} className="pt-0">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
-          {featuredProjects.map((project, n) => (
+      <Section eyebrow="Recent work" title="Kitchens, Wardrobes & TV Units">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {[
+            { src: "/images/kitchens/kitchen-1.jpg", label: "Modular Kitchen", to: "/modular-kitchens" },
+            { src: "/images/kitchens/kitchen-2.jpg", label: "Modular Kitchen", to: "/modular-kitchens" },
+            { src: "/images/wardrobes/wardrobe-1.jpg", label: "Custom Wardrobe", to: "/wardrobes" },
+            { src: "/images/wardrobes/wardrobe-2.jpg", label: "Custom Wardrobe", to: "/wardrobes" },
+            { src: "/images/tv-units/tv-unit-1.jpg", label: "TV Unit", to: "/interior-design" },
+            { src: "/images/tv-units/tv-unit-2.jpg", label: "Living Room Media Wall", to: "/interior-design" },
+            { src: "/images/wardrobes/wardrobe-3.jpg", label: "Sliding Wardrobe", to: "/wardrobes" },
+            { src: "/images/kitchens/kitchen-3.jpg", label: "L-Shaped Kitchen", to: "/modular-kitchens" },
+          ].map((item) => (
             <Link
-              key={project.id}
-              to="/gallery"
-              className={`group relative min-w-0 overflow-hidden border border-border ${n === 0 ? "lg:col-span-2 lg:row-span-2" : ""}`}
+              key={item.src}
+              to={item.to}
+              className="group relative overflow-hidden rounded-2xl border border-border bg-card"
             >
               <img
-                src={project.image}
-                alt={project.title}
+                src={item.src}
+                alt={item.label}
                 loading="lazy"
-                className={`aspect-square h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${n === 0 ? "lg:aspect-auto" : "lg:aspect-[4/3]"}`}
+                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-veil opacity-70" />
-              <span className="absolute bottom-2 left-2 right-2 font-display text-sm leading-tight [overflow-wrap:anywhere] sm:bottom-5 sm:left-5 sm:right-5 sm:text-2xl">
-                {project.title}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-3 text-xs font-medium text-white sm:text-sm">
+                {item.label}
               </span>
             </Link>
           ))}
         </div>
       </Section>
+      <Section eyebrow="Craftsmanship" title="Materials Used">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {[
+            { src: "/images/wardrobes/wardrobe-5.jpg", label: "Matte Laminates & Veneers" },
+            { src: "/images/kitchens/kitchen-4.jpg", label: "Fluted & Gloss Finishes" },
+            { src: "/images/wardrobes/wardrobe-8.jpg", label: "Sarmaica & Textured Panels" },
+            { src: "/images/acoustic.jpg", label: "Acoustic Fabric Systems" },
+          ].map((item) => (
+            <div
+              key={item.src}
+              className="group relative overflow-hidden rounded-2xl border border-border bg-card"
+            >
+              <img
+                src={item.src}
+                alt={item.label}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-3 text-xs font-medium text-white sm:text-sm">
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-4 lg:col-span-7">
+            <p className="eyebrow">{`About ${settings.siteName}`}</p>
+            <h2 className="text-3xl leading-tight sm:text-5xl">{home.introTitle}</h2>
+            <p className="text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+              {home.intro}
+            </p>
+            <div className="pt-2">
+              <Link to="/about" className={`${btnOutline} rounded-full`}>
+                Our Story
+              </Link>
+            </div>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-border bg-card lg:col-span-5">
+            <img
+              src="/images/home-theater/theater-1.jpg"
+              alt={`About ${settings.siteName}`}
+              loading="lazy"
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+      <Section eyebrow="Featured" title={home.sectionTitles.featured} className="pt-0">
+        {featuredProjects.length > 0 && (
+          <div
+            className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10"
+            onMouseEnter={() => setFeaturedPaused(true)}
+            onMouseLeave={() => setFeaturedPaused(false)}
+          >
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card lg:col-span-7">
+              <Link to="/gallery" className="group block">
+                <img
+                  src={featuredProjects[featuredIdx]?.image}
+                  alt={featuredProjects[featuredIdx]?.title}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute bottom-5 left-5 right-24">
+                  <span className="text-xs uppercase tracking-widest text-primary">
+                    Featured Project
+                  </span>
+                  <h3 className="mt-1 font-display text-xl text-white sm:text-2xl">
+                    {featuredProjects[featuredIdx]?.title}
+                  </h3>
+                </div>
+              </Link>
+              <div className="absolute bottom-5 right-5 flex items-center gap-2 rounded-full bg-black/70 px-2.5 py-1 backdrop-blur-sm">
+                <button
+                  type="button"
+                  onClick={prevFeatured}
+                  aria-label="Previous featured project"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <span className="text-xs font-medium text-white">
+                  {featuredIdx + 1}/{featuredProjects.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={nextFeatured}
+                  aria-label="Next featured project"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+            <div className="divide-y divide-border border-y border-border lg:col-span-5">
+              {featuredProjects.map((project, i) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => {
+                    setFeaturedPaused(true);
+                    setFeaturedIdx(i);
+                  }}
+                  className={`flex w-full items-center justify-between gap-4 px-3 py-3.5 text-left transition-colors ${
+                    i === featuredIdx
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:bg-card hover:text-foreground"
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="font-display text-xs tracking-widest opacity-70">
+                      0{i + 1}
+                    </span>
+                    <span className="font-display text-base">{project.title}</span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 opacity-60" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </Section>
       <Section eyebrow="Our services" title={home.sectionTitles.services}>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
+        <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
           {siteServices.map((route) => {
             const service = services[route.to.slice(1) as ServiceSlug];
             return (
               <Link
                 key={route.to}
                 to={route.to}
-                className="group min-w-0 border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary hover:shadow-gold"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:border-primary sm:flex-row"
               >
-                <div className="overflow-hidden">
+                <div className="overflow-hidden sm:w-2/5">
                   <img
                     src={service.image}
                     alt={service.title}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-3 sm:p-6">
-                  <h3 className="text-base leading-tight [overflow-wrap:anywhere] group-hover:text-primary sm:text-2xl">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed [overflow-wrap:anywhere] text-muted-foreground sm:text-sm">
-                    {service.blurb}
-                  </p>
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <h3 className="font-display text-lg leading-snug text-foreground group-hover:text-primary sm:text-xl">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                      {service.blurb}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-primary">
+                    Explore <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
               </Link>
             );
           })}
         </div>
       </Section>
-      <Section eyebrow="Why NIVABHA" title={home.sectionTitles.why}>
-        <FeatureGrid
-          items={home.highlights.map((item) => ({ t: item.title, d: item.description }))}
-        />
-      </Section>
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-4 lg:col-span-4">
+            <p className="eyebrow">Why NIVABHA</p>
+            <h2 className="text-3xl leading-tight sm:text-4xl">{home.sectionTitles.why}</h2>
+            <div className="pt-2">
+              <Link to="/about" className={`${btnOutline} rounded-full`}>
+                About our process
+              </Link>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+            {home.highlights.map((item, i) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-primary/50 font-display text-xs text-primary">
+                  0{i + 1}
+                </span>
+                <h3 className="mt-4 font-display text-lg text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <Section eyebrow="Transformation" title={home.sectionTitles.beforeAfter}>
-        <BeforeAfter {...home.beforeAfter} />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              title: "Private Home Theater",
+              beforeImage: home.beforeAfter.beforeImage,
+              afterImage: home.beforeAfter.afterImage,
+            },
+            {
+              title: "Modular Kitchen",
+              beforeImage: "/images/kitchen.jpg",
+              afterImage: "/images/kitchens/kitchen-1.jpg",
+            },
+            {
+              title: "Custom Wardrobe",
+              beforeImage: "/images/wardrobe.jpg",
+              afterImage: "/images/wardrobes/wardrobe-1.jpg",
+            },
+          ].map((item) => (
+            <div key={item.title} className="space-y-3">
+              <BeforeAfter beforeImage={item.beforeImage} afterImage={item.afterImage} />
+              <h3 className="font-display text-base text-foreground">{item.title}</h3>
+            </div>
+          ))}
+        </div>
       </Section>
       <Section eyebrow="Testimonials" title={home.sectionTitles.testimonials}>
-        <div className="grid grid-cols-2 gap-3 sm:gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {home.testimonials.length ? (
             home.testimonials.map((item, index) => (
               <blockquote
                 key={`${item.name}-${index}`}
-                className="min-w-0 border border-border p-3 text-xs leading-relaxed [overflow-wrap:anywhere] text-muted-foreground sm:p-8 sm:text-sm sm:leading-7"
+                className="flex min-w-0 flex-col justify-between rounded-2xl border border-border bg-card p-6 text-sm leading-7 [overflow-wrap:anywhere] text-muted-foreground transition-colors hover:border-primary"
               >
-                <p>“{item.quote}”</p>
-                <footer className="mt-3 text-primary sm:mt-4">— {item.name}</footer>
+                <div>
+                  <div className="text-xs tracking-widest text-primary">★★★★★</div>
+                  <p className="mt-3">“{item.quote}”</p>
+                </div>
+                <footer className="mt-6 border-t border-border/60 pt-3 font-display text-sm text-foreground">
+                  {item.name}
+                </footer>
               </blockquote>
             ))
           ) : (
-            <div className="min-w-0 border border-dashed border-border p-3 text-xs leading-relaxed text-muted-foreground sm:p-8 sm:text-sm">
+            <div className="flex min-w-0 items-center rounded-2xl border border-dashed border-border bg-card/50 p-6 text-sm leading-relaxed text-muted-foreground md:col-span-2">
               Client testimonials will appear here. We only publish genuine feedback from our
               customers.
             </div>
           )}
-          <ReviewCta compactOnMobile />
+          <ReviewCta />
         </div>
       </Section>
       <Section eyebrow="Instagram" title={`@${settings.instagram}`}>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
           {(instagramImages.length ? instagramImages : Object.values(images))
             .slice(0, 6)
             .map((src, n) => (
@@ -255,14 +467,17 @@ function Index() {
                 href={settings.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group overflow-hidden"
+                className="group relative overflow-hidden border border-border bg-card"
               >
                 <img
                   src={src}
                   alt="NIVABHA on Instagram"
                   loading="lazy"
-                  className="aspect-square w-full object-cover transition-transform group-hover:scale-110"
+                  className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
+                <div className="absolute inset-0 flex items-center justify-center bg-background/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <Instagram size={20} className="text-primary" />
+                </div>
               </a>
             ))}
         </div>

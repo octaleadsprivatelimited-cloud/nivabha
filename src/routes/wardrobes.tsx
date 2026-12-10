@@ -15,7 +15,7 @@ export const Route = createFileRoute("/wardrobes")({
 function Wardrobes() {
   return (
     <ServicePage
-      img={images.wardrobe}
+      img="/images/wardrobes/wardrobe-1.jpg"
       crumb="Wardrobes"
       eyebrow="Wardrobes"
       title="Wardrobes, Made to Measure"
@@ -32,9 +32,18 @@ function Wardrobes() {
         { t: "Materials & finishes", d: "Laminates, veneers and acrylics." },
       ]}
       gallery={[
-        { src: images.wardrobe, alt: "Wardrobes project by NIVABHA" },
-        { src: images.interior, alt: "Wardrobes project by NIVABHA" },
-        { src: images.kitchen, alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-1.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-2.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-3.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-4.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-5.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-6.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-7.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-8.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-9.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-10.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-11.jpg", alt: "Wardrobes project by NIVABHA" },
+        { src: "/images/wardrobes/wardrobe-12.jpg", alt: "Wardrobes project by NIVABHA" },
       ]}
     />
   );

@@ -32,17 +32,12 @@ export function ServicePage(p: Props) {
     <>
       <PageHero
         img={cmsService?.image ?? p.img}
+        gallery={gallery.map((g) => g.src)}
         crumb={p.crumb}
         eyebrow={p.eyebrow}
         title={cmsService?.heroTitle ?? p.title}
         subtitle={cmsService?.heroSubtitle ?? p.subtitle}
       />
-      <Section eyebrow="What we offer" title={cmsService?.introTitle ?? p.introTitle}>
-        <p className="mb-7 max-w-3xl text-sm leading-6 text-muted-foreground sm:mb-12 sm:text-base sm:leading-7">
-          {cmsService?.intro ?? p.intro}
-        </p>
-        <FeatureGrid items={features} />
-      </Section>
       {p.extra}
       <Section eyebrow="Project gallery" title="Recent work">
         <ImageRow imgs={gallery} />

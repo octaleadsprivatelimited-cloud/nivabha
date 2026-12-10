@@ -28,7 +28,6 @@ function Acoustic() {
       introTitle="Treatment that looks as good as it sounds"
       intro="We design acoustic surfaces that blend into your interiors while taming echo and outside noise."
       service="Acoustic Fabric & Soundproofing"
-      withForm
       features={[
         { t: "Acoustic fabric panels", d: "Stretched fabric systems in custom sizes." },
         { t: "Wall treatment", d: "Absorption and diffusion for clarity." },

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
-import { Star } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useCmsContent } from "@/lib/cms-context";
 import { whatsAppHref } from "@/lib/cms-display";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -12,41 +12,115 @@ export const btnOutline =
 
 export function PageHero({
   img,
+  gallery,
   eyebrow,
   title,
   subtitle,
   crumb,
 }: {
   img: string;
+  gallery?: string[];
   eyebrow: string;
   title: string;
   subtitle: string;
   crumb: string;
 }) {
+  const heroGallery = Array.from(
+    new Set([img, ...(gallery ?? [])].filter(Boolean)),
+  ).slice(0, 4);
+  const [heroIdx, setHeroIdx] = useState(0);
+  const prevHero = () => setHeroIdx((i) => (i - 1 + heroGallery.length) % heroGallery.length);
+  const nextHero = () => setHeroIdx((i) => (i + 1) % heroGallery.length);
+
   return (
-    <section className="relative flex min-h-[28rem] items-end overflow-hidden pt-20 sm:min-h-[34rem] sm:pt-24 lg:min-h-[70vh]">
+    <section className="relative overflow-hidden border-b border-border pt-14 sm:pt-16">
       <img
-        src={img}
+        src={heroGallery[heroIdx]}
         alt={title}
-        className="absolute inset-0 h-full w-full object-cover"
-        width={1600}
-        height={1072}
+        className="absolute inset-0 h-full w-full object-cover transition-all duration-700"
       />
-      <div className="absolute inset-0 bg-veil" />
-      <div className="relative mx-auto w-full max-w-7xl px-4 pb-9 animate-rise sm:px-5 sm:pb-16">
-        <nav aria-label="Breadcrumb" className="mb-3 text-xs text-muted-foreground sm:mb-4">
-          <Link to="/" className="hover:text-primary">
-            Home
-          </Link>{" "}
-          / <span className="text-primary">{crumb}</span>
-        </nav>
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-2 max-w-3xl text-[clamp(2.3rem,7.5vw,4.5rem)] leading-[1.05] break-words sm:mt-3">
-          {title}
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:mt-4 sm:text-lg sm:leading-7">
-          {subtitle}
-        </p>
+      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/60" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:py-10">
+        <div className="space-y-5 lg:col-span-7">
+          <nav aria-label="Breadcrumb" className="text-xs text-white/60">
+            <Link to="/" className="hover:text-primary">
+              Home
+            </Link>{" "}
+            / <span className="text-primary">{crumb}</span>
+          </nav>
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary">
+            {eyebrow}
+          </p>
+          <h1 className="font-display text-xl font-bold uppercase leading-[1.15] text-white sm:text-3xl">
+            {title}
+          </h1>
+          <p className="max-w-xl text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
+            {subtitle}
+          </p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Link to="/gallery" className={`${btnGold} rounded-full`}>
+              Explore Projects
+            </Link>
+            <Link
+              to="/contact"
+              className={`${btnOutline} rounded-full border-white/30 text-white hover:border-primary`}
+            >
+              Book a Consultation
+            </Link>
+          </div>
+        </div>
+        <div className="flex flex-col items-center gap-2.5 lg:col-span-5 lg:items-end">
+          <div className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-white/20 bg-black/40 shadow-2xl">
+            <img
+              src={heroGallery[heroIdx]}
+              alt={`${title} showcase ${heroIdx + 1}`}
+              className="aspect-[16/10] w-full object-cover"
+            />
+            <div className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-black/70 px-2.5 py-1 backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={prevHero}
+                aria-label="Previous showcase"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </button>
+              <span className="text-xs font-medium text-white">
+                {heroIdx + 1}/{heroGallery.length}
+              </span>
+              <button
+                type="button"
+                onClick={nextHero}
+                aria-label="Next showcase"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105"
+              >
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+          {heroGallery.length > 1 && (
+            <div className="flex w-full max-w-xs flex-col gap-1.5">
+              {heroGallery.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setHeroIdx(i)}
+                  className={`h-7 w-full overflow-hidden rounded-full border transition-all ${
+                    i === heroIdx
+                      ? "border-primary ring-2 ring-primary/40"
+                      : "border-white/20 opacity-70 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={src}
+                    alt={`Thumbnail ${i + 1}`}
+                    className="h-full w-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -133,21 +207,21 @@ export function CtaBand({
     ? `Hello ${settings.siteName}, I am interested in your ${service} services. Please share more details.`
     : undefined;
   return (
-    <section className="border-y border-border bg-card">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-4 py-10 sm:px-5 sm:py-16 lg:flex-row lg:items-center">
-        <div>
-          <p className="eyebrow">Free consultation</p>
-          <h2 className="mt-2 text-[clamp(2rem,6vw,2.75rem)] leading-tight">{title}</h2>
-        </div>
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
-          <Link to="/contact" className={btnGold}>
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16">
+      <div className="flex flex-col items-center rounded-3xl border border-primary/30 bg-gradient-to-br from-card via-card to-primary/10 px-6 py-10 text-center sm:px-12 sm:py-14">
+        <p className="eyebrow">Free consultation</p>
+        <h2 className="mt-2 max-w-2xl text-[clamp(1.75rem,5vw,2.75rem)] leading-tight">
+          {title}
+        </h2>
+        <div className="mt-6 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+          <Link to="/contact" className={`${btnGold} rounded-full`}>
             Get a Free Consultation
           </Link>
           <a
             href={whatsAppHref(settings, msg)}
             target="_blank"
             rel="noopener noreferrer"
-            className={btnOutline}
+            className={`${btnOutline} rounded-full`}
           >
             <span className="grid h-5 w-5 place-items-center rounded-full bg-[#25d366]">
               <WhatsAppIcon className="h-3.5 w-3.5" />

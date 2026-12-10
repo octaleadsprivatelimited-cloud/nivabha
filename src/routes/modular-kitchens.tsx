@@ -20,7 +20,7 @@ export const Route = createFileRoute("/modular-kitchens")({
 function Kitchens() {
   return (
     <ServicePage
-      img={images.kitchen}
+      img="/images/kitchens/kitchen-1.jpg"
       crumb="Kitchens"
       eyebrow="Modular kitchens"
       title="Kitchens Made for Living"
@@ -37,9 +37,11 @@ function Kitchens() {
         { t: "Storage solutions", d: "Tall units, pull-outs and corner systems." },
       ]}
       gallery={[
-        { src: images.kitchen, alt: "Modular Kitchens project by NIVABHA" },
-        { src: images.interior, alt: "Modular Kitchens project by NIVABHA" },
-        { src: images.wardrobe, alt: "Modular Kitchens project by NIVABHA" },
+        { src: "/images/kitchens/kitchen-1.jpg", alt: "Modular Kitchens project by NIVABHA" },
+        { src: "/images/kitchens/kitchen-2.jpg", alt: "Modular Kitchens project by NIVABHA" },
+        { src: "/images/kitchens/kitchen-3.jpg", alt: "Modular Kitchens project by NIVABHA" },
+        { src: "/images/kitchens/kitchen-4.jpg", alt: "Modular Kitchens project by NIVABHA" },
+        { src: "/images/kitchens/kitchen-5.jpg", alt: "Modular Kitchens project by NIVABHA" },
       ]}
     />
   );
