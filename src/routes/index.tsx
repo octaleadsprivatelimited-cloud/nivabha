@@ -216,12 +216,37 @@ function Index() {
         </div>
       </Section>
       <Section eyebrow="Craftsmanship" title="Materials Used">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-5">
           {[
-            { src: "/images/wardrobes/wardrobe-5.jpg", label: "Matte Laminates & Veneers" },
-            { src: "/images/kitchens/kitchen-4.jpg", label: "Fluted & Gloss Finishes" },
-            { src: "/images/wardrobes/wardrobe-8.jpg", label: "Sarmaica & Textured Panels" },
-            { src: "/images/acoustic.jpg", label: "Acoustic Fabric Systems" },
+            { src: "/images/materials/basetraps-1.jpg", label: "Bass Traps" },
+            { src: "/images/materials/basetraps-2.jpg", label: "Bass Traps" },
+            { src: "/images/materials/basetraps-3.jpg", label: "Bass Traps" },
+            { src: "/images/materials/basetraps-4.jpg", label: "Bass Traps" },
+            { src: "/images/materials/carpets-1.jpg", label: "Acoustic Carpets" },
+            { src: "/images/materials/carpets-2.jpg", label: "Acoustic Carpets" },
+            { src: "/images/materials/carpets-3.jpg", label: "Acoustic Carpets" },
+            { src: "/images/materials/diffusers-1.jpg", label: "Sound Diffusers" },
+            { src: "/images/materials/diffusers-2.jpg", label: "Sound Diffusers" },
+            { src: "/images/materials/diffusers-3.jpg", label: "Sound Diffusers" },
+            { src: "/images/materials/diffusers-4.jpg", label: "Sound Diffusers" },
+            { src: "/images/materials/diffusers-5.jpg", label: "Sound Diffusers" },
+            { src: "/images/materials/petpanels-1.jpg", label: "PET Acoustic Panels" },
+            { src: "/images/materials/petpanels-2.jpg", label: "PET Acoustic Panels" },
+            { src: "/images/materials/petpanels-3.jpg", label: "PET Acoustic Panels" },
+            { src: "/images/materials/polywool-1.jpg", label: "Polywool Insulation" },
+            { src: "/images/materials/polywool-2.jpg", label: "Polywool Insulation" },
+            { src: "/images/materials/polywool-3.jpg", label: "Polywool Insulation" },
+            { src: "/images/materials/polywool-4.jpg", label: "Polywool Insulation" },
+            { src: "/images/materials/wood-wool-board-1.jpg", label: "Wood Wool Board" },
+            { src: "/images/materials/wood-wool-board-2.jpg", label: "Wood Wool Board" },
+            { src: "/images/materials/wood-wool-board-3.jpg", label: "Wood Wool Board" },
+            { src: "/images/materials/wood-wool-board-4.jpg", label: "Wood Wool Board" },
+            { src: "/images/materials/wood-wool-board-5.jpg", label: "Wood Wool Board" },
+            { src: "/images/materials/wooden-flooring-1.jpg", label: "Wooden Flooring" },
+            { src: "/images/materials/wooden-flooring-2.jpg", label: "Wooden Flooring" },
+            { src: "/images/materials/wooden-flooring-3.jpg", label: "Wooden Flooring" },
+            { src: "/images/materials/wooden-flooring-4.jpg", label: "Wooden Flooring" },
+            { src: "/images/materials/wooden-flooring-5.jpg", label: "Wooden Flooring" },
           ].map((item) => (
             <div
               key={item.src}
