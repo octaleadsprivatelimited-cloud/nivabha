@@ -20,7 +20,7 @@ export const seo = (
   title: string,
   description: string,
   path: string,
-  image = "/images/theater.jpg",
+  image = "/images/logo.png",
   keywords?: string,
 ) => {
   const url = `${siteUrl}${path}`;

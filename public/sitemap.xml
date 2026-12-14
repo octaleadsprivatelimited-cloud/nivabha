@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nivabha.in/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://nivabha.in/</loc>
+    <image:image>
+      <image:loc>https://nivabha.in/images/logo.png</image:loc>
+      <image:title>NIVABHA Logo</image:title>
+    </image:image>
+  </url>
   <url><loc>https://nivabha.in/about</loc></url>
   <url><loc>https://nivabha.in/home-theater</loc></url>
   <url><loc>https://nivabha.in/acoustic-soundproofing</loc></url>
