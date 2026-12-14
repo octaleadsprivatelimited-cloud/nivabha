@@ -9,9 +9,11 @@ export function Logo() {
       className="inline-flex min-w-0 items-center gap-2.5"
       aria-label={`${settings.siteName} home`}
     >
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-primary font-display text-2xl text-gold sm:h-10 sm:w-10">
-        {settings.siteName.charAt(0)}
-      </span>
+      <img
+        src="/images/logo.png"
+        alt={settings.siteName}
+        className="h-11 w-11 shrink-0 rounded-full object-cover scale-125 sm:h-12 sm:w-12"
+      />
       <span className="min-w-0 leading-tight">
         <span className="block font-display text-[1.05rem] tracking-[0.18em] text-gold sm:text-xl sm:tracking-[0.25em]">
           {settings.siteName}
